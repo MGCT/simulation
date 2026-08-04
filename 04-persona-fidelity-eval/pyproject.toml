@@ -1,0 +1,13 @@
+[project]
+name = "persona-fidelity-eval"
+version = "0.1.0"
+description = "Distributional evaluation harness for LLM synthetic respondents (Project 4)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.1",
+    "pandas>=2.3.0",
+    "scipy>=1.16.0",
+    "matplotlib>=3.11.1",
+    "openai>=2.47.0",
+    "pyarrow>=25.0.0",
+]

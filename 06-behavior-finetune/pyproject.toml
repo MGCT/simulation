@@ -1,0 +1,11 @@
+[project]
+name = "behavior-finetune"
+version = "0.1.0"
+description = "Local eval harness for the SOCSCI210 fine-tune (Project 6; training runs on Colab)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.1",
+    "pandas>=2.3.0",
+    "scipy>=1.16.0",
+    "matplotlib>=3.11.1",
+]

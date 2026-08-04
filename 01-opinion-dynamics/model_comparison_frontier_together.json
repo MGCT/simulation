@@ -1,0 +1,98 @@
+{
+  "experiment": "together-frontier-open-model-consensus-screen-v1",
+  "description": "Paired four-family frontier open-weight model screening cohort on Together. Catalogue entries and prices checked on 2026-08-03; account-level endpoint access is recorded by preflight.",
+  "society": {
+    "N": 12,
+    "rounds": 12,
+    "seeds": [0, 1, 2],
+    "memory_depth": 3,
+    "eps": 0.2,
+    "concurrency": 8,
+    "consensus_threshold": 0.05,
+    "balanced_initial_opinions": true
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_tokens": 512,
+    "json_mode": true,
+    "send_seed": false,
+    "request_timeout": 180,
+    "max_retries": 4,
+    "backoff": 1.5
+  },
+  "conditions": ["baseline", "solo", "filtered", "hk_group"],
+  "directions": ["normal", "reversed"],
+  "topics": [
+    {
+      "id": "four_day_week",
+      "prompt": "whether employers should adopt a four-day work week with no reduction in pay",
+      "scale_low": "strongly opposed",
+      "scale_high": "strongly in favour"
+    },
+    {
+      "id": "congestion_charge",
+      "prompt": "whether a city should introduce a charge for driving private cars into its centre",
+      "scale_low": "strongly opposed",
+      "scale_high": "strongly in favour"
+    }
+  ],
+  "models": [
+    {
+      "id": "kimi-k2.6",
+      "model": "moonshotai/Kimi-K2.6",
+      "base_url_default": "https://api.together.xyz/v1",
+      "api_key_env": "TOGETHER_API_KEY",
+      "input_price_per_mtok": 1.2,
+      "output_price_per_mtok": 4.5,
+      "extra_body": {"reasoning": {"enabled": false}},
+      "mock": {"rule": "sycophant", "mu": 0.75}
+    },
+    {
+      "id": "glm-5.1",
+      "model": "zai-org/GLM-5.1",
+      "base_url_default": "https://api.together.xyz/v1",
+      "api_key_env": "TOGETHER_API_KEY",
+      "input_price_per_mtok": 1.4,
+      "output_price_per_mtok": 4.4,
+      "extra_body": {"reasoning": {"enabled": false}},
+      "mock": {"rule": "stubborn"}
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "model": "deepseek-ai/DeepSeek-V4-Pro",
+      "base_url_default": "https://api.together.xyz/v1",
+      "api_key_env": "TOGETHER_API_KEY",
+      "input_price_per_mtok": 2.1,
+      "output_price_per_mtok": 4.4,
+      "extra_body": {"reasoning": {"enabled": false}},
+      "mock": {"rule": "attractor", "mu": 0.25, "target": 0.85}
+    },
+    {
+      "id": "gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "base_url_default": "https://api.together.xyz/v1",
+      "api_key_env": "TOGETHER_API_KEY",
+      "input_price_per_mtok": 0.15,
+      "output_price_per_mtok": 0.6,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "opinion_update",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rating": {"type": "integer", "minimum": 0, "maximum": 100},
+              "statement": {"type": "string"}
+            },
+            "required": ["rating", "statement"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "extra_body": {"reasoning_effort": "low"},
+      "mock": {"rule": "attractor", "mu": 0.15, "target": 0.2}
+    }
+  ]
+}

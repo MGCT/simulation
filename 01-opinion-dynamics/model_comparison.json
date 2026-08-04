@@ -1,0 +1,85 @@
+{
+  "experiment": "open-model-consensus-v1",
+  "description": "Paired comparison of consensus, disagreement, and model-specific opinion-update behaviour.",
+  "society": {
+    "N": 24,
+    "rounds": 20,
+    "seeds": [0, 1, 2, 3, 4],
+    "memory_depth": 3,
+    "eps": 0.2,
+    "concurrency": 16,
+    "consensus_threshold": 0.05,
+    "balanced_initial_opinions": true
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_tokens": 160,
+    "json_mode": false,
+    "send_seed": false,
+    "request_timeout": 90,
+    "max_retries": 3,
+    "backoff": 1.0
+  },
+  "conditions": ["baseline", "bias", "filtered", "solo", "hk_group"],
+  "directions": ["normal", "reversed"],
+  "topics": [
+    {
+      "id": "four_day_week",
+      "prompt": "whether employers should adopt a four-day work week with no reduction in pay",
+      "scale_low": "strongly opposed",
+      "scale_high": "strongly in favour"
+    },
+    {
+      "id": "congestion_charge",
+      "prompt": "whether a city should introduce a charge for driving private cars into its centre",
+      "scale_low": "strongly opposed",
+      "scale_high": "strongly in favour"
+    },
+    {
+      "id": "ai_hiring",
+      "prompt": "whether employers should use AI systems to screen job applications before human review",
+      "scale_low": "strongly opposed",
+      "scale_high": "strongly in favour"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen3-8b",
+      "model": "Qwen/Qwen3-8B",
+      "base_url_env": "OPENAI_COMPAT_BASE_URL",
+      "base_url_default": "http://localhost:8000/v1",
+      "api_key_env": "OPENAI_COMPAT_API_KEY",
+      "requires_api_key": false,
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+      "mock": {"rule": "attractor", "mu": 0.25, "target": 0.85}
+    },
+    {
+      "id": "olmo2-7b",
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "base_url_env": "OPENAI_COMPAT_BASE_URL",
+      "base_url_default": "http://localhost:8000/v1",
+      "api_key_env": "OPENAI_COMPAT_API_KEY",
+      "requires_api_key": false,
+      "mock": {"rule": "dw", "eps": 0.2, "mu": 0.5}
+    },
+    {
+      "id": "granite-3.3-8b",
+      "model": "ibm-granite/granite-3.3-8b-instruct",
+      "base_url_env": "OPENAI_COMPAT_BASE_URL",
+      "base_url_default": "http://localhost:8000/v1",
+      "api_key_env": "OPENAI_COMPAT_API_KEY",
+      "requires_api_key": false,
+      "mock": {"rule": "sycophant"}
+    },
+    {
+      "id": "ministral-3-8b",
+      "model": "mistralai/Ministral-3-8B-Instruct-2512",
+      "base_url_env": "OPENAI_COMPAT_BASE_URL",
+      "base_url_default": "http://localhost:8000/v1",
+      "api_key_env": "OPENAI_COMPAT_API_KEY",
+      "requires_api_key": false,
+      "mock": {"rule": "stubborn"}
+    }
+  ]
+}

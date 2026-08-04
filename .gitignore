@@ -1,0 +1,70 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.env
+*.local
+secrets/
+credentials/
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private participant data
+05-interview-twin/transcripts/
+05-interview-twin/responses.csv
+05-interview-twin/predictions*.csv
+05-interview-twin/predictions*.jsonl
+05-interview-twin/participant-data/
+
+# Raw, licensed, or generated research artefacts
+**/data/
+**/results/
+**/figures/
+**/outputs/
+**/artifacts/
+*.parquet
+*.dta
+*.sav
+*.sas7bdat
+*.jsonl
+*.pdf
+*.zip
+
+# Draft articles and private working notes
+notes/
+**/NOTES.md
+**/WRITEUP.md
+01-opinion-dynamics/articles/
+01-opinion-dynamics/FRONTIER_EXPERIMENT.md
+01-opinion-dynamics/FRONTIER_RESULTS.md
+01-opinion-dynamics/MODEL_COMPARISON.md
+
+# Local AI/editor configuration
+.claude/
+.codex/
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Scratch / diagnostics (prefixed _ by convention in this repo)
+_*.py
+
+# Logs and operating-system files
+*.log
+Thumbs.db
+.DS_Store
