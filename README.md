@@ -20,12 +20,24 @@ results are excluded.
 | `04-persona-fidelity-eval` | Metrics and experiment harness for evaluating synthetic survey respondents | Working implementation; GSS data not included |
 | `05-interview-twin` | Privacy-conscious interview, survey, and test-retest scoring prototype | Early prototype; participant data never tracked |
 | `06-behavior-finetune` | Distributional evaluation harness for a future SOCSCI210 fine-tuning project | Evaluation harness implemented |
+| `07-simulation-world` | Exploratory world with resources, commitments, rumours and scheduled interventions; six guided lessons; paired experiments, CLI and optional lesson model policy | Local playable implementation; see its validation notes |
 
-Each project keeps its own `pyproject.toml` and, where implemented, `uv.lock`.
+Each Python project keeps its own `pyproject.toml` and, where implemented, `uv.lock`.
 This makes dependencies and experiments independent while keeping the learning
 programme in one repository.
 
 ## Requirements
+
+For the exploratory world and guided lessons, see [Small World setup](07-simulation-world/README.md) and the [current handoff](07-simulation-world/HANDOFF.md).
+It runs independently with Node.js and npm:
+
+```console
+cd 07-simulation-world
+npm ci
+npm run dev
+```
+
+The research projects below use Python:
 
 - Python 3.12 or newer
 - [`uv`](https://docs.astral.sh/uv/) for locked environments

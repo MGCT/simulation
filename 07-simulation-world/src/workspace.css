@@ -1,0 +1,6 @@
+.workspace-modes{display:flex;align-items:center;gap:8px;padding:10px 24px;background:#0d1416;border-bottom:1px solid #2b3538;color:#9aaba6;min-height:52px}
+.workspace-modes>span{font-size:10px;letter-spacing:1.6px;margin-right:18px;font-weight:700}
+.workspace-modes>a{padding:7px 16px;border:1px solid transparent;border-radius:7px;font-size:12px}
+.workspace-modes>a[aria-current=page]{background:#283a30;color:#d5eab9;border-color:#415641}
+.workspace-modes>small{margin-left:auto;font-size:11px}
+@media(max-width:650px){.workspace-modes{padding:10px 13px}.workspace-modes>small{display:none}.workspace-modes>span{margin-right:auto;font-size:9px}.workspace-modes>a{padding:7px 12px}}
