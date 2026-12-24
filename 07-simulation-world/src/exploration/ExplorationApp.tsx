@@ -1113,7 +1113,10 @@ export default function ExplorationApp({ active = true }: { active?: boolean } =
           </details>
         </aside>
 
-        <section className="explore-metrics" aria-label="Vital signs">
+        <section className="explore-metrics" aria-labelledby="explore-metrics-title">
+          <h2 id="explore-metrics-title" className="explore-sr-only">
+            Vital signs
+          </h2>
           {chartSpecs.map(spec => (
             <MetricChart key={spec.key} world={world} spec={spec} />
           ))}

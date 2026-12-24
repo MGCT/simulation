@@ -212,7 +212,9 @@ input[type='checkbox'] {
 .course-heading .eyebrow {
   font-size: 9px;
 }
-.course-heading h2 {
+.course-heading .course-title {
+  display: block;
+  font-family: 'Manrope Variable', sans-serif;
   font-size: 25px;
   line-height: 1.38;
   letter-spacing: -0.6px;
@@ -304,7 +306,7 @@ input[type='checkbox'] {
 }
 .lesson-link small {
   font-size: 10px;
-  color: #7e918b;
+  color: #9aaca6;
   display: block;
   line-height: 1.5;
   margin-top: 4px;
@@ -737,7 +739,7 @@ input[type='checkbox'] {
   font-size: 9px;
   letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
-  color: #6f877c;
+  color: #97aba1;
   min-width: 32px;
 }
 .event-pin {
@@ -762,8 +764,8 @@ input[type='checkbox'] {
 .journal-event small {
   margin-left: auto;
   white-space: nowrap;
-  font-size: 8px;
-  color: #718b7d;
+  font-size: 10px;
+  color: #97aba1;
 }
 .journal-event > span:nth-of-type(2) {
   flex: 1;
@@ -1046,7 +1048,7 @@ input[type='checkbox'] {
 .plan-block p span {
   font-family: monospace;
   font-size: 9px;
-  color: #66785f;
+  color: #93a68b;
 }
 .relationships {
   margin-top: 20px;

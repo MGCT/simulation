@@ -389,11 +389,11 @@ export default function App() {
       <aside className="lesson-sidebar">
         <div className="course-heading">
           <span className="eyebrow">YOUR FIELD GUIDE</span>
-          <h2>
+          <strong className="course-title">
             Little town.
             <br />
             Big questions.
-          </h2>
+          </strong>
           <p>Learn by changing the world.</p>
         </div>
         <div className="course-progress">
