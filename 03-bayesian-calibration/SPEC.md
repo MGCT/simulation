@@ -14,19 +14,18 @@ including in contexts they haven't rated — and reports uncertainty that is
 **calibrated** (a stated 90% interval contains the truth ~90% of the time),
 then verify that claim honestly on held-out data.
 
-This is the "predict a specific person's response to a question they've never
-been asked, and estimate confidence" problem from the Listen JD, done at learning
-scale on data you already trust.
+This is the problem of predicting a specific person's response to a question
+they have never been asked, and estimating confidence in that prediction, done
+at learning scale on a well-understood dataset.
 
-## Why this is the right project for you specifically
+## Relation to hierarchical Bayes conjoint
 
-You've been consuming hierarchical Bayes output for years without necessarily
-naming it: **Sawtooth's CBC/HB conjoint** is exactly this machinery — each
-respondent's part-worth utilities are drawn from a population distribution, so
-respondents with sparse choice data borrow strength from the sample. This
-project is "build the machine yourself, with an ordinal likelihood instead of a
-choice likelihood." Everything you learn transfers directly back to
-understanding what HB conjoint is actually doing under the hood.
+Hierarchical Bayes conjoint analysis (for example CBC/HB) uses exactly this
+machinery: each respondent's part-worth utilities are drawn from a population
+distribution, so respondents with sparse choice data borrow strength from the
+sample. This project builds the same machine with an ordinal likelihood instead
+of a choice likelihood, which also makes it a way to understand what HB conjoint
+is doing under the hood.
 
 ---
 
