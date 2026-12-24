@@ -1,6 +1,6 @@
 # Project 6 — Fine-Tuning a Small Model for Human Behavior Prediction (SOCSCI210)
 
-status: 🔴 not started — deliberately sequenced AFTER Project 2
+status: 🟡 Phase 0 evaluation harness and data preparation implemented; fine-tuning not started (deliberately sequenced after Project 2)
 created: 2026-08-02
 depends on: Project 2 (all TRL/LoRA/Colab tooling and eval habits carry over)
 source paper: Kolluri et al., EMNLP 2025 (`notes/2025.emnlp-main.1530.pdf`); data/models/code at stanfordhci.github.io/socrates

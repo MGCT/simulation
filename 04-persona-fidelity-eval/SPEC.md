@@ -1,6 +1,6 @@
 # Project 4 — Persona Fidelity: a Distributional Evaluation Harness for Synthetic Respondents
 
-status: 🔴 not started
+status: 🟢 working implementation — metrics, GSS extract, silicon-sample runner and conditioning analysis; GSS data and results not included
 created: 2026-08-02
 depends on: Project 1 (reuses `llm_backend.py`, `llm_society.py`, and the grid harness); readings in `notes/LEARNING-SUMMARY.md`
 pairs with: the writeup of Project 1 (this project produces its "limitations, tested" section)
