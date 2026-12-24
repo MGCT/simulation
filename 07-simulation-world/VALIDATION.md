@@ -34,9 +34,18 @@ The dependency audit reported zero vulnerabilities. Runtime fonts are bundled lo
 - Added portable saves, session replay, equal-length checkpoint comparisons, individual sociability, notebook persistence and dialog keyboard containment.
 - Upgraded the test runner after the dependency audit reported an advisory in its mocking package.
 
+## Browser check — 24 December 2026
+
+The interface was loaded in a real browser for the first time: Chrome Headless Shell (Chromium, Playwright build 1259) driven by Playwright against `npm run dev`, at 1440×900 and 390×844 CSS pixels. Explore (after six steps) and each of the six Learn lessons were screenshotted at both widths. An automated pass checked console errors, horizontal overflow, clipped text, text contrast against WCAG AA, heading order, unlabelled controls and keyboard focus outlines. A second pass in Explore created a checkpoint, closed a location, advanced, ran a comparison and opened the More menu and every control section.
+
+Found and fixed: at 390px the Learn map's decorative caption overlapped the "Select a resident" hint and its compass sat behind the zoom controls; the Learn toast wrapped into a narrow column; several Learn text colours were below AA (lowest 3.6:1); the Learn sidebar used an h2 before the page h1. Explore was redesigned around the map and playback (one Controls drawer with collapsible sections, rarely used actions under Advanced and a More menu, collapsible event feed) with an 11px minimum text size. After the changes: no console errors or warnings, no horizontal overflow and no AA contrast failures in Explore or Learn apart from a decorative "/" separator. Production build, 61 Node tests and 27 UI tests pass.
+
 ## Not checked
 
-- **The interface has never been visually checked in a real browser.** The local development server returned HTTP 200, but no desktop or mobile visual acceptance was performed. Interaction tests exercise a simulated DOM, not actual rendering.
+- Only Chromium was used, headless. Safari, Firefox, real mobile devices, touch input, zoomed text and tablet widths (roughly 600–1100px) were not checked visually.
+- No screen reader was used. Heading order, labels and focus were checked programmatically, and map residents rely on their own SVG focus rings.
+- Learn still uses 7–9px uppercase labels; they pass contrast but are small. Its layout was checked, not redesigned.
+- Long sessions (hundreds of events, many claims and schedules) were not checked visually.
 - The optional provider path was tested with mock responses only. No live model calls, billing checks, external deployment or human-fidelity validation were performed. Explore makes no model calls.
 
 ## Implementation limits
