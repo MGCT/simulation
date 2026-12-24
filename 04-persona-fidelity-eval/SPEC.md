@@ -91,6 +91,11 @@ Held-out design: predicted items are always disjoint from conditioning items.
 - **Out of scope:** SPPA itself (restricted access) — we're reproducing the
   *phenomenon*, not the paper.
 
+**Attribution.** The question wordings in `items_meta.csv` are taken from the
+General Social Survey (GSS), conducted by NORC at the University of Chicago.
+They are reproduced here for research and teaching use, with credit to the GSS
+and NORC; no respondent-level GSS data is included in this repository.
+
 ## Part C — The build, in phases
 
 ### Phase 0 — Data + harness skeleton (1 session)
