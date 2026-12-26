@@ -2,7 +2,7 @@
 
 status: 🔴 not started
 created: 2026-07-16
-depends on: nothing technical; pairs naturally with writing *Inside the Model* Part 5 (RLHF/DPO)
+depends on: nothing technical
 runs on: Google Colab (free T4 is enough) — avoids the Windows/bitsandbytes friction entirely
 
 ---
@@ -13,8 +13,8 @@ Take a small instruct model (1–3B), fine-tune it with DPO (LoRA) on a few
 thousand public preference pairs, and honestly evaluate whether it got better
 — including catching yourself if the "improvement" is just verbosity.
 
-This is the "published work in post-training/RLHF... you can train models,
-write evals" skill from the Listen JD, at learning scale. The point is not to
+This is a learning-scale exercise in post-training and evaluation: training a
+model and writing the evals that judge it. The point is not to
 produce a good model — it's to have *done* post-training rather than read
 about it, and to experience its failure modes firsthand.
 
@@ -176,8 +176,7 @@ braver and then worse as β drops.
 
 ### Phase 5 — Write-up (1 session)
 Methods, training curves, win-rate table with length columns, β-sweep chart,
-what surprised you. This *is* the hands-on companion to Inside the Model
-Part 5 — draft them together; each sharpens the other.
+what surprised you.
 
 ### Stretch options
 - 3B model run (T4: 2–4h; A100: ~30–45 min).

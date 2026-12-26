@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python validators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: 01 warm-up models
+        run: uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_warmups.py
+      - name: 01 LLM harness (mock agents)
+        run: uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_harness.py
+      - name: 01 model comparison
+        run: uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_model_comparison.py
+      - name: 04 metrics
+        run: uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_metrics.py
+      - name: 06 eval-harness self-test
+        run: uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py
+
+  simulation-world:
+    name: 07 simulation world
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07-simulation-world
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 07-simulation-world/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:ui

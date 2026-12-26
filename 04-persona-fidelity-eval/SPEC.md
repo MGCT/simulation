@@ -1,8 +1,8 @@
 # Project 4 — Persona Fidelity: a Distributional Evaluation Harness for Synthetic Respondents
 
-status: 🔴 not started
+status: 🟢 working implementation — metrics, GSS extract, silicon-sample runner and conditioning analysis; GSS data and results not included
 created: 2026-08-02
-depends on: Project 1 (reuses `llm_backend.py`, `llm_society.py`, and the grid harness); readings in `notes/LEARNING-SUMMARY.md`
+depends on: Project 1 (reuses `llm_backend.py`, `llm_society.py`, and the grid harness)
 pairs with: the writeup of Project 1 (this project produces its "limitations, tested" section)
 
 ---
@@ -22,7 +22,7 @@ synthetic panel.
 
 ## Why this project, why now
 
-The paper stack (see `notes/LEARNING-SUMMARY.md` §6) converges on one
+The literature on synthetic respondents converges on one
 methodological point: synthetic-respondent errors are invisible at the
 single-answer level and live in the *joint structure* — which answers
 co-occur within a person, how spread the distribution is, whether
@@ -91,6 +91,11 @@ Held-out design: predicted items are always disjoint from conditioning items.
 - **Out of scope:** SPPA itself (restricted access) — we're reproducing the
   *phenomenon*, not the paper.
 
+**Attribution.** The question wordings in `items_meta.csv` are taken from the
+General Social Survey (GSS), conducted by NORC at the University of Chicago.
+They are reproduced here for research and teaching use, with credit to the GSS
+and NORC; no respondent-level GSS data is included in this repository.
+
 ## Part C — The build, in phases
 
 ### Phase 0 — Data + harness skeleton (1 session)
@@ -139,11 +144,10 @@ currently take "synthetic respondents work" on vendor slides.
 
 ## Part E — Reading list
 
-1. `notes/llm-persona-fidelity-taste-and-digital-twins.md` — the two source papers, already digested
-2. Argyle et al. 2023, "Out of One, Many" — the original silicon-sampling method being stress-tested
-3. Bisbee et al. 2024, "Synthetic Replacements for Human Survey Data?" (Political Analysis) — the earlier distortion catalogue, worth contrasting
-4. Santurkar et al. 2023, OpinionQA — steerability metrics + candidate data
-5. EMNLP SOCRATES paper §3.2 — the Wasserstein-with-bootstrap-floor recipe to copy exactly
+1. Argyle et al. 2023, "Out of One, Many" — the original silicon-sampling method being stress-tested
+2. Bisbee et al. 2024, "Synthetic Replacements for Human Survey Data?" (Political Analysis) — the earlier distortion catalogue, worth contrasting
+3. Santurkar et al. 2023, OpinionQA — steerability metrics + candidate data
+4. EMNLP SOCRATES paper §3.2 — the Wasserstein-with-bootstrap-floor recipe to copy exactly
 
 ## Effort & cost estimate
 

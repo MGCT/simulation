@@ -1,9 +1,9 @@
 # Project 6 — Fine-Tuning a Small Model for Human Behavior Prediction (SOCSCI210)
 
-status: 🔴 not started — deliberately sequenced AFTER Project 2
+status: 🟡 Phase 0 evaluation harness and data preparation implemented; fine-tuning not started (deliberately sequenced after Project 2)
 created: 2026-08-02
 depends on: Project 2 (all TRL/LoRA/Colab tooling and eval habits carry over)
-source paper: Kolluri et al., EMNLP 2025 (`notes/2025.emnlp-main.1530.pdf`); data/models/code at stanfordhci.github.io/socrates
+source paper: Kolluri et al., EMNLP 2025 (ACL Anthology 2025.emnlp-main.1530); data/models/code at stanfordhci.github.io/socrates
 
 ---
 
@@ -114,7 +114,6 @@ LLM answer to the question hierarchical Bayes answers with pooling).
 2. stanfordhci.github.io/socrates — data, models, finetuning code (read their code *after* building the harness yourself)
 3. Project 2 SPEC Parts A–B — the mechanics prerequisite
 4. Santurkar et al. 2023 (OpinionQA) + Suh et al. 2025 (SubPOP) — the distribution-matching lineage
-5. `notes/LEARNING-SUMMARY.md` §4 and §6.5 — where this sits in the arc
 
 ## Effort & cost estimate
 

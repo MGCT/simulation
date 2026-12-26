@@ -2,7 +2,7 @@
 
 status: 🔴 not started
 created: 2026-07-16
-depends on: private diary data (not included in this repository)
+depends on: a private longitudinal diary panel (not included in this repository)
 pairs with: Project 1 (this is the "real humans" side of the same question)
 
 ---
@@ -14,19 +14,18 @@ including in contexts they haven't rated — and reports uncertainty that is
 **calibrated** (a stated 90% interval contains the truth ~90% of the time),
 then verify that claim honestly on held-out data.
 
-This is the "predict a specific person's response to a question they've never
-been asked, and estimate confidence" problem from the Listen JD, done at learning
-scale on data you already trust.
+This is the problem of predicting a specific person's response to a question
+they have never been asked, and estimating confidence in that prediction, done
+at learning scale on a well-understood dataset.
 
-## Why this is the right project for you specifically
+## Relation to hierarchical Bayes conjoint
 
-You've been consuming hierarchical Bayes output for years without necessarily
-naming it: **Sawtooth's CBC/HB conjoint** is exactly this machinery — each
-respondent's part-worth utilities are drawn from a population distribution, so
-respondents with sparse choice data borrow strength from the sample. This
-project is "build the machine yourself, with an ordinal likelihood instead of a
-choice likelihood." Everything you learn transfers directly back to
-understanding what HB conjoint is actually doing under the hood.
+Hierarchical Bayes conjoint analysis (for example CBC/HB) uses exactly this
+machinery: each respondent's part-worth utilities are drawn from a population
+distribution, so respondents with sparse choice data borrow strength from the
+sample. This project builds the same machine with an ordinal likelihood instead
+of a choice likelihood, which also makes it a way to understand what HB conjoint
+is doing under the hood.
 
 ---
 
@@ -61,17 +60,19 @@ uranium predictor → demographics.
 
 ### A2. Crossed effects — how "predict an unanswered question" works
 
-The beer diary has structure on both axes: respondent `pid` AND context
-(`beer_brand`, `touchpoint`). Some brands/touchpoints elicit systematically
-higher positivity regardless of who's rating. So the model is a **crossed
+The target data is a longitudinal diary panel: each respondent files repeated
+reports of experiences with brands, each tagged with the brand, the context of
+the encounter and a 5-point positivity rating. That gives structure on both
+axes: the respondent AND the context (brand, encounter type). Some brands or
+contexts elicit systematically higher positivity regardless of who's rating. So the model is a **crossed
 random effects** model:
 
 ```
-latent positivity η = α_respondent + β_brand + γ_touchpoint + (demographics × coefficients)
+latent positivity η = α_respondent + β_brand + γ_context + (demographics × coefficients)
 ```
 
-Predicting person *i* on a brand/touchpoint combination they've never rated is
-then just `α_i + β_brand + γ_touchpoint`, with uncertainty propagated from all
+Predicting person *i* on a brand/context combination they've never rated is
+then just `α_i + β_brand + γ_context`, with uncertainty propagated from all
 the posteriors. This is the same shape as recommender-system matrix
 factorisation (user effect + item effect) — naming that connection demystifies
 "predicting unanswered questions" entirely.
@@ -109,7 +110,7 @@ From Gelman et al. 2020 ("Bayesian Workflow", arXiv:2011.01808), the minimum loo
    Especially important for cutpoint priors.
 2. **Fit, then check computation** — see diagnostics checklist in Part C.
 3. **Posterior predictive check** — simulate replicated datasets from the
-   fitted model; compare rating distributions per brand, per touchpoint, per
+   fitted model; compare rating distributions per brand, per context, per
    respondent-activity-level against observed. `arviz.plot_ppc` is one line.
 4. **Model comparison via PSIS-LOO-CV** (Vehtari, Gelman & Gabry 2017) —
    approximate leave-one-out predictive performance from a single MCMC fit;
@@ -175,23 +176,22 @@ model's cell predictions by known population cell frequencies (census) to get
 population estimates. This is how YouGov produced constituency-level UK
 election estimates from a national sample, and how the famous Xbox-panel study
 (Wang, Rothschild, Goel & Gelman) recovered accurate 2012 US election
-forecasts from a wildly unrepresentative sample. For the beer diary: the same
+forecasts from a wildly unrepresentative sample. For a diary panel, the same
 fitted model that predicts individuals can, with a poststratification table,
-answer "what would the whole UK beer-drinking population say?" — one model,
-two products.
+answer "what would the whole target population say?" — one model, two
+products.
 
 ---
 
 ## Part B — The build, in phases
 
 ### Phase 0 — Data extraction (half a day)
-- Build a local, untracked extract containing **all** required rows
-  (`--sample 0`) and add demographic columns from the RDS if available
-  (age band, gender, region — check the schema; the current extract only
-  pulls `pid, beer_brand, touchpoint, positivity, text`).
-- Map `positivity` labels ("Very Negative" … "Very Positive") to ordered 1–5.
+- Build a local, untracked extract with one row per diary report: a
+  respondent identifier, brand, encounter context and rating, plus respondent
+  demographics (e.g. age band, gender, region) where available.
+- Map the rating labels ("Very Negative" … "Very Positive") to ordered 1–5.
 - EDA: rows per respondent (the sparsity histogram is the motivation slide for
-  partial pooling), ratings per brand/touchpoint, overall category balance.
+  partial pooling), ratings per brand/context, overall category balance.
 - **Holdout design (do this now, not later):** two splits —
   (a) *random rows* held out (tests interpolation), and
   (b) *last-k rows per respondent* held out (tests the realistic "predict this
@@ -208,7 +208,7 @@ two products.
 ### Phase 2 — First diary-data model, deliberately wrong (1 session)
 - Bambi one-liner, Normal likelihood (knowingly wrong — this is the baseline):
   ```python
-  bmb.Model("rating ~ 1 + (1|pid) + (1|beer_brand) + (1|touchpoint)", df)
+  bmb.Model("rating ~ 1 + (1|respondent) + (1|brand) + (1|context)", df)
   ```
 - Look at what it does at the floor/ceiling. Document the failure — this is
   the Liddell & Kruschke lesson made concrete on your own data.
@@ -218,7 +218,7 @@ two products.
 - Prior predictive check → fit → diagnostics → posterior predictive check.
 - Add demographics as population-level effects if extracted.
 - Compare models with `arviz.compare` (LOO): respondent-only vs + brand vs
-  + touchpoint vs + demographics. Which structure actually earns its keep?
+  + context vs + demographics. Which structure actually earns its keep?
 
 ### Phase 4 — Calibration evaluation (2 sessions) ← the heart of the project
 - On both holdout splits: coverage table (50/80/90/95%), reliability diagram,
@@ -232,10 +232,10 @@ two products.
 
 ### Phase 5 — Extensions (pick any, each ~1 session)
 - **BALD question-selection:** for a sparse respondent, rank candidate
-  brand×touchpoint cells by expected information gain; show the ranking
+  brand×context cells by expected information gain; show the ranking
   differs from naive uncertainty sampling.
-- **MRP demo:** invent a plausible poststratification table (or use real UK
-  demographics) and produce a population-level estimate with uncertainty.
+- **MRP demo:** invent a plausible poststratification table (or use real
+  census demographics) and produce a population-level estimate with uncertainty.
 - **Cold-start report:** how good is prediction for entirely unseen
   respondents, and how fast does it improve as their first 1, 2, 3 responses
   arrive? (This curve *is* the value story of partial pooling.)

@@ -1,9 +1,9 @@
 # Project 5 — Interview-Based Digital Twin at n=5 (a Miniature of the 1,000-People Study)
 
-status: 🔴 not started
+status: 🟡 early prototype — interviewer, battery instrument and analysis scripts; participant data never tracked
 created: 2026-08-02
 depends on: nothing technical; benefits from Project 4's metrics existing first
-source paper: Park et al. 2024, "Generative Agent Simulations of 1,000 People" (`notes/`)
+source paper: Park et al. 2024, "Generative Agent Simulations of 1,000 People" (arXiv:2411.10109)
 
 ---
 
@@ -83,7 +83,8 @@ Also collect: demographics card, and a self-written persona paragraph
 Three agents per person (transcript / demographics / persona paragraph), one
 frontier + one small model. Predict every battery item. Temperature 0 first;
 then 5 samples at t=1 for a distribution-vs-point comparison (ties to
-Project 3's calibration lens).
+Project 3's calibration lens). Stretch: add a fourth arm conditioned on an
+LLM-written summary of the interview, to test summary versus raw transcript.
 
 ### Phase 4 — Analysis (1–2 sessions)
 Per person: retest consistency; raw + normalized accuracy per condition;
@@ -122,8 +123,7 @@ paper's own two-tier access system exists for this reason.
 
 1. The 1,000-people paper, main text + SM2 (interviewer) + SM3 (agent prompt) — the blueprint
 2. American Voices Project methodology page — protocol source
-3. `notes/LEARNING-SUMMARY.md` §3 and §5 — the summary-vs-raw tension this project can probe as a stretch (condition on a GPT summary of the interview as a 4th arm)
-4. BFI-44 instrument (free for research use) — the personality battery
+3. BFI-44 instrument (free for research use) — the personality battery
 
 ## Effort & cost estimate
 
