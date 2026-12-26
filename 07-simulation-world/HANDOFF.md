@@ -29,7 +29,7 @@ npm run explore:experiment -- --seeds 42,73,101 --turns 168
 
 ## Where to resume
 
-1. Perform desktop and narrow-screen browser visual acceptance. Production compilation and simulated-DOM interaction tests pass, but the interface has never been visually checked in a real browser.
+1. Check the interface in Safari, Firefox and a real phone. A headless Chromium check at 1440px and 390px was done on 24 December 2026; see VALIDATION.md for what remains unchecked.
 2. Add an explicit exploratory model-policy interface with private observations, structured actions, validated transitions, recorded responses and bounded call budgets. Keep paired comparisons on matching policies. The existing Learn adapter is a reference, not an Explore integration.
 3. Extend structured communication and commitments, then test a small public/private voting experiment or additional scenarios. These are future work, not implemented capabilities.
 
