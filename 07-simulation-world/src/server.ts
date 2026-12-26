@@ -51,6 +51,33 @@ async function readBody(request: IncomingMessage): Promise<unknown> {
   });
 }
 
+const MAX_DISCARD_BYTES = 4 * MAX_BODY_BYTES;
+const DISCARD_TIMEOUT_MS = 5_000;
+
+/**
+ * Reads and drops whatever is left of a request body before an error response.
+ * Error responses close the connection, and closing a socket with unread input
+ * makes the OS send a TCP reset, which can reach the client before the response
+ * (seen as ECONNRESET instead of e.g. 413). Nothing is buffered, and draining
+ * stops after a byte and time budget, so oversized bodies still cannot tie up
+ * the server; past the budget the response is sent anyway on a best-effort basis.
+ */
+function discardBody(request: IncomingMessage): Promise<void> {
+  if (request.complete || request.destroyed || Number(request.headers['content-length']) > MAX_DISCARD_BYTES) return Promise.resolve();
+  return new Promise(resolve => {
+    let size = 0;
+    const done = () => {
+      clearTimeout(timer);
+      request.off('data', onData); request.off('end', done); request.off('close', done); request.off('error', done);
+      resolve();
+    };
+    const onData = (chunk: Buffer) => { size += chunk.length; if (size > MAX_DISCARD_BYTES) done(); };
+    const timer = setTimeout(done, DISCARD_TIMEOUT_MS);
+    request.on('data', onData); request.on('end', done); request.on('close', done); request.on('error', done);
+    request.resume();
+  });
+}
+
 function send(response: ServerResponse, status: number, value: unknown) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff', ...(status >= 400 ? { Connection: 'close' } : {}) });
@@ -94,7 +121,11 @@ export function createSimulationServer(policy = new LlmPolicy()) {
       send(response, 200, await policy.step(body.world));
     } catch (error) {
       const safe = error instanceof PolicyError ? error : new PolicyError(500, 'The request could not be completed.');
-      if (!response.destroyed && !response.headersSent) send(response, safe.status, { error: safe.message });
+      if (ownsTick) { tickInProgress = false; ownsTick = false; }
+      if (!response.destroyed && !response.headersSent) {
+        await discardBody(request);
+        if (!response.destroyed) send(response, safe.status, { error: safe.message });
+      }
     } finally { if (ownsTick) tickInProgress = false; }
   });
   server.requestTimeout = BODY_TIMEOUT_MS;
