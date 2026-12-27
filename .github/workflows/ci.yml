@@ -22,10 +22,23 @@ jobs:
         run: uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_harness.py
       - name: 01 model comparison
         run: uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_model_comparison.py
+      - name: 02 toy DPO
+        run: uv run --locked --project 02-dpo-finetune python 02-dpo-finetune/validate_dpo.py
+      - name: 03 partial pooling and calibration
+        run: uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_calibration.py
       - name: 04 metrics
         run: uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_metrics.py
       - name: 06 eval-harness self-test
         run: uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py
+
+  results:
+    name: Results pages reproduce
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Regenerate results and compare with committed numbers
+        run: ./check_all.sh results
 
   simulation-world:
     name: 07 simulation world
