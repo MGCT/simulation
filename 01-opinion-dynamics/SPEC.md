@@ -28,10 +28,10 @@ either way.
   experiment grid).
 - Phase 1 is pure NumPy — the theory is learnable by implementing it.
 - Phase 2 develops practical multi-agent orchestration skills.
-- The headline finding from the literature is *directly* your "harness >
-  model" thesis: Stanford's Generative Agents ablations showed believability
-  comes from the memory/reflection architecture, not the base model. Strong
-  educational case study.
+- The headline finding from the literature is a "harness > model" result:
+  Stanford's Generative Agents ablations showed believability comes from the
+  memory/reflection architecture, not the base model. Strong educational
+  case study.
 
 ---
 
@@ -229,8 +229,9 @@ the literature's predictions on your own data:
 
 ### Phase 5 — Write-up (1 session)
 Short paper-shaped note: methods, the classical validation figures, the
-LLM-vs-classical comparison figures, honest limitations. Candidate Roma piece:
+LLM-vs-classical comparison figures, honest limitations. Working thesis:
 "the harness determines whether synthetic societies behave like human ones."
+The classical and mock-agent parts are written up in RESULTS.md.
 
 ---
 
