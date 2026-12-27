@@ -1,0 +1,10 @@
+[project]
+name = "dpo-toy"
+version = "0.1.0"
+description = "Offline toy DPO: loss, beta tether and length hacking on a tabular policy (Project 2, offline version)"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.1",
+    "numpy>=2.5.1",
+    "scipy>=1.16.0",
+]

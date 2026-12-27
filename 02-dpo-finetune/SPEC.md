@@ -1,6 +1,6 @@
 # Project 2 — DPO Fine-Tune of a Small Open-Weight Model
 
-status: 🔴 not started
+status: 🟡 offline toy version built (tabular policy, see README.md and RESULTS.md); the GPU fine-tune below is not built
 created: 2026-07-16
 depends on: nothing technical
 runs on: Google Colab (free T4 is enough) — avoids the Windows/bitsandbytes friction entirely
@@ -135,7 +135,7 @@ baseline.
 - Build the eval harness *first*: a fixed set of ~50–100 held-out prompts +
   a 10-prompt qualitative "vibes sheet". Generate and store baseline outputs
   at fixed sampling settings. (Evals-before-training is the habit worth
-  forming; you already believe this from the Harnessing AI series.)
+  forming.)
 
 ### Phase 2 — First DPO run (1–2 sessions)
 - Data: **`HuggingFaceH4/ultrafeedback_binarized`**, subsample 5–10k pairs
@@ -223,5 +223,4 @@ Avoid Qwen3's hybrid thinking mode for a first DPO — extra complexity.
 
 ~6–8 working sessions. **$0 on free Colab** (with session-timeout annoyance)
 or ~$10–15 on Colab Pro; a few dollars of API credit for the judge evals.
-Deliverable is paper-shaped and doubles as the evidence base for Inside the
-Model Part 5.
+The deliverable is paper-shaped.
