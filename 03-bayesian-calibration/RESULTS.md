@@ -81,9 +81,9 @@ model hits the stated level exactly). Achieved coverage on held-out ratings:
 
 Partial and complete pooling are both calibrated (within 1.5 points at every
 level, averaged over panels); partial pooling achieves it with smaller sets.
-No pooling is overconfident, missing by 6 to 10 points. Wrapping it in split
+No pooling is overconfident, missing by 5 to 10 points. Wrapping it in split
 conformal prediction restores coverage without changing the model, at the
-cost of larger sets. Per-panel coverage varies by about ±3 points around
+cost of larger sets. Per-panel coverage varies by up to about 4 points around
 these means because each panel has only about 400 evaluation ratings.
 
 ## What this shows
