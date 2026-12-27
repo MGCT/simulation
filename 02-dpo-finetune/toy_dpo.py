@@ -168,8 +168,12 @@ def evaluate(world, logits, beta, heldout, kappa=1.5, lam=1.0):
 
     x, w, l = heldout
     r = beta * (logp - logq)
-    acc = float(np.mean(r[x, w] > r[x, l]))
-    ties = float(np.mean(r[x, w] == r[x, l]))
+    # Responses never seen in training keep (numerically almost) equal
+    # log-ratios; treat gaps below 1e-9 as ties so results do not depend on
+    # last-bit floating-point differences between platforms.
+    gap = r[x, w] - r[x, l]
+    acc = float(np.mean(gap > 1e-9))
+    ties = float(np.mean(np.abs(gap) <= 1e-9))
     return {
         "kl": kl,
         "quality_gain": float(np.mean(np.sum((p - q) * world.quality, axis=1))),

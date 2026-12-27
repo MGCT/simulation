@@ -61,9 +61,10 @@ accuracy is measured on a fresh 1,200 judge-labelled pairs.
 **Result.** At beta = 1 the policy reaches KL 0.56 after 50 steps and 1.28
 after 1,000, overshooting the 0.71 that the same beta gives with unlimited
 data. Beta = 0.1 ends at 1.41, so a tenfold change in beta changes the end
-point little. Held-out accuracy stays between 62.8% and 64.6% from step 50
+point little. Held-out accuracy stays between 61.3% and 62.3% from step 50
 onwards, against 80% for the infinite-data optimum, while training loss
-keeps falling (to 0.06 at beta = 1).
+keeps falling (to 0.06 at beta = 1). About 6% of held-out pairs compare two
+responses never seen in training; they count as ties, not wins.
 
 **Why.** Each sampled pair is seen in one direction only, so the loss can
 always be lowered further by widening that pair's logit gap; beta rescales
