@@ -45,7 +45,7 @@ gradient training reaches it (correlation 1.000). Mean of 3 toy worlds:
 1.63 nats) and wins more often. With the length-biased judge, about half a
 standard deviation of extra length comes along even though length has
 nothing to do with quality, and the judge's own win rate overstates the
-quality-only win rate by up to 7 points. Training with the length-blind
+quality-only win rate by up to 7.3 points. Training with the length-blind
 judge instead adds almost no length *and* gives a higher quality-only win
 rate at beta = 0.2 (78.2% against 73.6%): rewarding length costs real
 quality.
@@ -61,7 +61,7 @@ accuracy is measured on a fresh 1,200 judge-labelled pairs.
 **Result.** At beta = 1 the policy reaches KL 0.56 after 50 steps and 1.28
 after 1,000, overshooting the 0.71 that the same beta gives with unlimited
 data. Beta = 0.1 ends at 1.41, so a tenfold change in beta changes the end
-point little. Held-out accuracy stays between 63% and 64% from step 50
+point little. Held-out accuracy stays between 62.8% and 64.6% from step 50
 onwards, against 80% for the infinite-data optimum, while training loss
 keeps falling (to 0.06 at beta = 1).
 
