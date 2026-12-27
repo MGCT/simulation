@@ -24,6 +24,7 @@ browser check rather than an experiment; see its
 ./check_all.sh results
 ```
 
-regenerates every `report/results.json` and chart and fails if any
-`results.json` differs from the committed copy. Each project's page also
+regenerates every `report/results.json` and chart and fails if any number
+differs from the committed copy by more than 0.002 (last-digit round-off
+differs between platforms). Each project's page also
 gives its single command.

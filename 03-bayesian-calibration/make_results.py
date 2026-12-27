@@ -130,6 +130,13 @@ def main():
         "alpha_rmse_seed0": {k: round(v, 4) for k, v in rmse.items()},
         "per_seed": per_seed,
     }
+    def rounded(v):
+        if isinstance(v, dict):
+            return {k: rounded(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [rounded(x) for x in v]
+        return round(float(v), 4) if isinstance(v, (float, np.floating)) else v
+    results = rounded(results)
     (OUT / "results.json").write_text(json.dumps(results, indent=2, default=float) + "\n")
 
     # Chart 1: RPS by how many ratings the respondent contributed.

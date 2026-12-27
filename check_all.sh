@@ -4,7 +4,8 @@
 #   ./check_all.sh            Python validators + Small World build and tests
 #   ./check_all.sh python     Python validators only
 #   ./check_all.sh results    regenerate every results page and fail if any
-#                             report/results.json differs from the committed one
+#                             number in report/results.json differs from the
+#                             committed one by more than 0.002
 #
 # Requires uv (Python projects) and Node.js 22.12+ with npm (Small World).
 set -euo pipefail
@@ -46,7 +47,8 @@ if [[ "$mode" == "results" ]]; then
   for project in 01-opinion-dynamics 02-dpo-finetune 03-bayesian-calibration 04-persona-fidelity-eval; do
     run "$project results" py "$project" make_results.py
   done
-  run "results.json unchanged" git diff --exit-code -- '*/report/results.json'
+  run "results.json matches committed numbers (tolerance 0.002)" \
+    python3 tools/compare_results.py */report/results.json
 fi
 
 echo

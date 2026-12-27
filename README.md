@@ -33,7 +33,7 @@ World.
 ```console
 ./check_all.sh            # all Python validators, then Small World build + tests
 ./check_all.sh python     # Python validators only (about 15 seconds after first sync)
-./check_all.sh results    # regenerate every results page and check the numbers match
+./check_all.sh results    # regenerate every results page and check the numbers match (tolerance 0.002)
 ```
 
 | Check | Command | What it verifies |
