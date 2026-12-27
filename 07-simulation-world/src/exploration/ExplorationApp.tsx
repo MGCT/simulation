@@ -17,6 +17,7 @@ import './exploration.css';
 
 export const EXPLORE_SAVE_KEY = 'small-world-exploration-save-v1';
 export const EXPLORE_CHECKPOINT_KEY = 'small-world-exploration-checkpoint-v1';
+export const EXPLORE_INTRO_KEY = 'small-world-exploration-intro-v1';
 export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
 type Notice = { tone: 'info' | 'error' | 'warning'; text: string };
 type Comparison = { baseline: ExploreWorld; branch: ExploreWorld };
@@ -133,6 +134,21 @@ export default function ExplorationApp({ active = true }: { active?: boolean } =
   const worldRef = useRef(world);
   const [checkpoint, setCheckpoint] = useState(initial.checkpoint);
   const [notice, setNotice] = useState(initial.notice);
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return localStorage.getItem(EXPLORE_INTRO_KEY) !== 'dismissed';
+    } catch {
+      return true;
+    }
+  });
+  const dismissIntro = () => {
+    setShowIntro(false);
+    try {
+      localStorage.setItem(EXPLORE_INTRO_KEY, 'dismissed');
+    } catch {
+      // Storage can be unavailable (private mode); the card stays hidden for this visit.
+    }
+  };
   const [playing, setPlaying] = useState(false);
   const playingRef = useRef(false);
   const activeRef = useRef(active);
@@ -505,6 +521,27 @@ export default function ExplorationApp({ active = true }: { active?: boolean } =
         </div>
         <span className="explore-policy">Rule-based simulation · No model calls</span>
       </header>
+      {showIntro && (
+        <section className="explore-intro" aria-labelledby="explore-intro-title">
+          <div>
+            <h2 id="explore-intro-title">New here? Start with one small experiment.</h2>
+            <p>
+              Six residents work, eat, share food, make promises and pass on rumours in a small neighbourhood.
+              Nothing is scripted and no AI model is called: each hour is computed from seeded rules, so the
+              same seed always replays the same history.
+            </p>
+            <ol>
+              <li>Press +24 hours and watch food, hunger and promises change in the charts below the map.</li>
+              <li>Create a checkpoint, open the Conditions panel and lower the food production dial.</li>
+              <li>Press +24 hours again, then Compare branches to see your change against an unchanged baseline.</li>
+            </ol>
+            <p className="explore-intro-note">Prefer a guided route? The Learn tab has six short lessons.</p>
+          </div>
+          <button type="button" className="explore-intro-dismiss" onClick={dismissIntro}>
+            Got it
+          </button>
+        </section>
+      )}
       <div
         className={`explore-notice explore-notice-${notice.tone}`}
         role={notice.tone === 'error' || notice.tone === 'warning' ? 'alert' : 'status'}
@@ -1129,7 +1166,10 @@ export default function ExplorationApp({ active = true }: { active?: boolean } =
           </summary>
           <div className="explore-feed-tools">
             <p className="explore-feed-note">
-              Showing up to 60 recent matching events. All {world.events.length} are retained for JSON export.
+              Showing up to 60 recent matching events.{' '}
+              {world.events.length === 1
+                ? 'The 1 recorded event is retained for JSON export.'
+                : `All ${world.events.length} are retained for JSON export.`}
             </p>
             <label className="explore-filter">
               Show
