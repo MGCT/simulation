@@ -1,6 +1,6 @@
 # Project 5 — Interview-Based Digital Twin at n=5 (a Miniature of the 1,000-People Study)
 
-status: 🟡 early prototype — interviewer, battery instrument and analysis scripts; participant data never tracked
+status: ⚪ not built — scoring functions and stubs only; needs consenting participants, a two-week retest gap and paid model calls (see README.md); participant data never tracked
 created: 2026-08-02
 depends on: nothing technical; benefits from Project 4's metrics existing first
 source paper: Park et al. 2024, "Generative Agent Simulations of 1,000 People" (arXiv:2411.10109)
