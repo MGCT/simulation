@@ -129,8 +129,8 @@ check("prior only: sigma follows HalfNormal(2) (mean 1.596)",
       f"mean {sig.mean():.3f}, Monte Carlo SE {se:.3f}")
 
 panel = P.simulate_panel(n_resp=120, n_ctx=10, seed=5)
-post = FB.fit(panel.resp, panel.ctx, panel.y, panel.n_resp, panel.n_ctx, warmup=400,
-              draws=500, seed=5)
+post = FB.fit(panel.resp, panel.ctx, panel.y, panel.n_resp, panel.n_ctx, warmup=500,
+              draws=1000, seed=5)
 dg = post.diagnostics
 check("small panel: R-hat below 1.01 for every parameter", dg["rhat_max"] < 1.01,
       f"max {dg['rhat_max']:.4f} over {post.model.n_resp + post.model.n_ctx + 6} quantities")
@@ -145,6 +145,12 @@ eb = P.fit_partial(panel.resp, panel.ctx, panel.y, panel.n_resp, panel.n_ctx)
 r_eb = np.corrcoef(post.params["alpha"].mean(0), eb.post @ P.GRID)[0, 1]
 check("small panel: posterior means agree with empirical Bayes", r_eb > 0.98,
       f"r = {r_eb:.4f}")
+eb2 = FB.fit_partial_analytic(panel.resp, panel.ctx, panel.y, panel.n_resp, panel.n_ctx)
+gaps = (abs(eb2.sigma - eb.sigma), np.abs(eb2.beta - eb.beta).max(),
+        np.abs(eb2.cut - eb.cut).max(), np.abs(eb2.post - eb.post).max())
+check("analytic-gradient empirical Bayes reaches pooling.fit_partial's optimum",
+      max(gaps) < 1e-4,
+      "max differences: sigma {:.1e}, beta {:.1e}, cutpoints {:.1e}, posterior {:.1e}".format(*gaps))
 rb = FB.rao_blackwell_alpha(post, n_draws=100)
 rb_mean, rb_sd = rb @ P.GRID, np.sqrt(rb @ P.GRID ** 2 - (rb @ P.GRID) ** 2)
 mc_mean, mc_sd = post.params["alpha"].mean(0), post.params["alpha"].std(0)

@@ -122,7 +122,7 @@ times and some sit near the end of the scale. Three seeds. Test ratings are
 fresh draws from the true model, 50 per context, so rare contexts are
 tested as thoroughly as common ones. The empirical-Bayes fit here uses an
 analytic gradient (`full_bayes.fit_partial_analytic`, same estimator and
-optimum as `pooling.fit_partial` to within 1e-6, checked in
+optimum as `pooling.fit_partial` to within 2e-6, checked in
 `validate_mcmc.py`); the finite-difference version took minutes per panel.
 
 ![Rare contexts](report/mcmc_rare_contexts.svg)
@@ -158,8 +158,12 @@ cover the truth 77% of the time; EB gives no interval at all. Convergence:
 - **Model.** The analytic gradient matches finite differences (relative
   error 3e-9); the likelihood matches `pooling.category_probs`; sampling the
   prior alone gives sigma a mean of 1.58 against the closed-form 1.596
-  (Monte Carlo SE 0.023); on a 120-respondent panel the posterior means
-  match empirical Bayes (r = 0.9995).
+  (Monte Carlo SE about 0.02); on a 120-respondent panel the posterior
+  means match empirical Bayes (r = 0.9996), and the analytic-gradient
+  empirical-Bayes fit reaches the same optimum as `pooling.fit_partial`
+  (largest parameter difference 1.6e-6). The exact draws, and so the last
+  digit of these checks, differ between machines; the thresholds are set
+  with room for that.
 - **Re-derivation of the person-effect coverage.** Instead of reading the
   intervals off the sampled person effects, each person's posterior is
   recomputed exactly on a grid for each of 200 draws of the global

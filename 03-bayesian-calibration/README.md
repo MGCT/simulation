@@ -29,7 +29,7 @@ From the repository root:
 uv sync --project 03-bayesian-calibration --locked
 uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_calibration.py  # 14 checks, ~5 s
 uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/make_results.py          # results page, ~25 s
-uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py        # 18 checks, ~4 s
+uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py        # 19 checks, ~4 s
 uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/make_mcmc_results.py    # full-Bayes page, ~35 s on 8 cores
 ```
 

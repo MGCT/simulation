@@ -43,7 +43,7 @@ World.
 | 01 comparison | `uv run --locked --project 01-opinion-dynamics python 01-opinion-dynamics/validate_model_comparison.py` | Paired schedules, scale reversal, solo controls and group protocols (24 checks) |
 | 02 toy DPO | `uv run --locked --project 02-dpo-finetune python 02-dpo-finetune/validate_dpo.py` | Gradients, closed-form optimum, beta and length effects (12 checks) |
 | 03 calibration | `uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_calibration.py` | Scoring code, parameter recovery and estimator ordering (14 checks) |
-| 03 full Bayes | `uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py` | HMC sampler, R-hat and ESS against known answers; model gradient and posterior (18 checks) |
+| 03 full Bayes | `uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py` | HMC sampler, R-hat and ESS against known answers; model gradient, posterior and empirical-Bayes optimum (19 checks) |
 | 04 metrics | `uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_metrics.py` | Split-half floor and injected-distortion detection (8 checks) |
 | 04 baselines | `uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_baselines.py` | Simulated population design and closed forms for the generators (11 checks) |
 | 06 harness | `uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py` | Reproduces the accuracy-versus-distribution trade-off |
