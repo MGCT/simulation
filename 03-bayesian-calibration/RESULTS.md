@@ -6,8 +6,9 @@ or treating each person alone, and are its stated uncertainties honest?
 
 **Provenance.** Five **simulated** panels with known parameters. No real
 respondents. The model is empirical Bayes (global parameters fitted by
-maximum marginal likelihood, each person's effect integrated on a grid), not
-the full MCMC model in the spec.
+maximum marginal likelihood, each person's effect integrated on a grid).
+The full-Bayes (MCMC) comparison is on a separate page,
+[MCMC_RESULTS.md](MCMC_RESULTS.md).
 
 Reproduce (about 25 seconds):
 
@@ -102,8 +103,9 @@ these means because each panel has only about 400 evaluation ratings.
   is fitted, the friendliest possible case. Real ratings have item effects,
   drift over time and response styles that this simulation lacks.
 - Full Bayesian uncertainty. Global parameters are point estimates; with 500
-  respondents this matters little, but the spec's MCMC workflow (prior and
-  posterior predictive checks, LOO comparison) is not built.
+  respondents this makes no measurable difference, but with 20 to 80
+  respondents it makes the intervals too narrow. See
+  [MCMC_RESULTS.md](MCMC_RESULTS.md) for the full-Bayes comparison.
 - The 90% sets contain about four of five categories. Individual ratings
   are noisy even when the model is right; calibration does not mean
   sharpness.

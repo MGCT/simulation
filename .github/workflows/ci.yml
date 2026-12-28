@@ -26,10 +26,14 @@ jobs:
         run: uv run --locked --project 02-dpo-finetune python 02-dpo-finetune/validate_dpo.py
       - name: 03 partial pooling and calibration
         run: uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_calibration.py
+      - name: 03 full Bayes (HMC sampler, diagnostics, model)
+        run: uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py
       - name: 04 metrics
         run: uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_metrics.py
       - name: 06 eval-harness self-test
         run: uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py
+      - name: 06 small-model training
+        run: uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/validate_training.py
 
   results:
     name: Results pages reproduce

@@ -1,6 +1,6 @@
 # Project 3 — Calibrated Individual Prediction (Hierarchical Bayes)
 
-status: 🟢 offline version built on a simulated panel (see README.md and RESULTS.md); the full Bayesian (MCMC) and real-data phases below are not built
+status: 🟢 offline version built on simulated panels, including full Bayes with a NumPy HMC sampler (README.md, RESULTS.md, MCMC_RESULTS.md); LOO comparison, posterior predictive plots and the real-data phases below are not built
 created: 2026-07-16
 depends on: nothing for the offline version; a public repeated-ratings dataset for the real-data phases
 pairs with: Project 1 (this is the "real humans" side of the same question)
