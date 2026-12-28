@@ -10,6 +10,10 @@ with language-model agents.
   sycophantic mock agent from a bounded-confidence one. No LLM output is
   included.
 - **Design and background:** [SPEC.md](SPEC.md).
+- **Try it by hand:** lesson 7 of [Small World](../07-simulation-world/) runs the
+  Deffuant-Weisbuch rule with six town residents, so you can change the
+  tolerance and watch camps form. It illustrates the direction of the result
+  above; six residents cannot test the floor(1/(2 eps)) rule.
 
 ## Run
 
