@@ -116,6 +116,14 @@ linear model with resampled residuals does not reproduce the ordinal shape
 exactly. Sign agreement is 1.0 everywhere because the stand-in is fitted on
 the true demographic relationships.
 
+## Baselines
+
+[BASELINES.md](BASELINES.md) scores four non-LLM synthetic-respondent
+generators (independent marginals, marginals within demographic cells, a
+Gaussian copula and an over-confident stereotype) with these metrics, on
+simulated populations with missing data, and shows which metric catches
+which failure.
+
 ## Next step
 
 Build the GSS extract locally (`build_extract.py`, data not redistributed),

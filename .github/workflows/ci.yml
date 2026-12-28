@@ -30,6 +30,8 @@ jobs:
         run: uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/validate_mcmc.py
       - name: 04 metrics
         run: uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_metrics.py
+      - name: 04 synthetic-respondent baselines
+        run: uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_baselines.py
       - name: 06 eval-harness self-test
         run: uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py
       - name: 06 small-model training

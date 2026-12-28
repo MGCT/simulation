@@ -78,6 +78,13 @@ def affirmation_shift(real: pd.DataFrame, synthetic: pd.DataFrame,
     return float(np.mean(shifts)) if shifts else np.nan
 
 
+def spread_ratio(real: pd.DataFrame, synthetic: pd.DataFrame, items: list[str]) -> pd.Series:
+    """Standard deviation of each item's synthetic answers over that of the
+    real answers (1.0 = same spread; below 1 = the variance collapse
+    reported for LLM respondents, e.g. Bisbee et al. 2024)."""
+    return pd.Series({c: synthetic[c].std() / real[c].std() for c in items}, name="spread_ratio")
+
+
 # ------------------------------------------------- A2: correlational structure
 
 def correlation_structure(real: pd.DataFrame, synthetic: pd.DataFrame,

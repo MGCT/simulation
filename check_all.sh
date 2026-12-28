@@ -36,6 +36,7 @@ if [[ "$mode" == "all" || "$mode" == "python" ]]; then
   run "03 partial pooling"       py 03-bayesian-calibration validate_calibration.py
   run "03 full Bayes (HMC)"      py 03-bayesian-calibration validate_mcmc.py
   run "04 distortion metrics"    py 04-persona-fidelity-eval validate_metrics.py
+  run "04 synthetic baselines"   py 04-persona-fidelity-eval validate_baselines.py
   run "06 evaluation harness"    py 06-behavior-finetune eval_harness.py
   run "06 small-model training"  py 06-behavior-finetune validate_training.py
 fi
@@ -50,6 +51,7 @@ if [[ "$mode" == "results" ]]; then
     run "$project results" py "$project" make_results.py
   done
   run "03-bayesian-calibration full-Bayes results" py 03-bayesian-calibration make_mcmc_results.py
+  run "04-persona-fidelity-eval baselines results" py 04-persona-fidelity-eval make_baselines_results.py
   run "results JSON files match committed numbers (tolerance 0.002)" \
     python3 tools/compare_results.py */report/*results.json
 fi
