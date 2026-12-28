@@ -9,6 +9,10 @@ export interface Lesson {
   learn: string;
   check: string;
   source: string;
+  /** Link text for the source; defaults to "Read the paper". */
+  sourceLabel?: string;
+  /** What the town version does not show, stated next to the take-away. */
+  limits?: string;
   targetTurns: number;
 }
 export const LESSONS: Lesson[] = [
@@ -125,5 +129,28 @@ export const LESSONS: Lesson[] = [
     check: 'Would the same result occur with other seeds or a different policy?',
     source: 'https://arxiv.org/html/2304.03442v2',
     targetTurns: 16,
+  },
+  {
+    id: 7,
+    title: 'How far we listen',
+    short: 'Tolerance & opinion camps',
+    question: 'Does how far residents will listen decide how many camps the town ends up in?',
+    concept:
+      'Each resident has a view on community dinners, from 0 to 100%. When two residents talk, they listen only if their views differ by no more than the confidence bound (their tolerance). If they listen, each moves toward the other by the susceptibility: at 0.5 they meet in the middle. If not, neither moves. This is the Deffuant–Weisbuch rule studied in project 01 of this repository, with the same settings: random encounters, so anyone can meet anyone, and a susceptibility of 0.5.',
+    task: 'Save a checkpoint, set the confidence bound to 0.15, run 36 turns, then compare.',
+    steps: [
+      'Before you press anything, predict how many camps the town will end in with a confidence bound of 0.5, and with 0.15. Write both in the notebook below.',
+      'Choose Save checkpoint. Open World controls and set Confidence bound to 0.15.',
+      'Advance 36 turns and watch the Opinion camps chart. Then open Compare: the baseline keeps 0.5 for the same 36 turns.',
+      'Reset and try 0.25 and 0.3. Then change the seed in Settings and repeat.',
+    ],
+    learn:
+      'Project 01 ran this rule with 500 agents and 30 seeds per tolerance. The usual number of major camps matched floor(1 / (2 × tolerance)) at 10 of 12 tolerances: at 0.2 every run ended in exactly two camps, and from 0.3 upward all but one run ended in a single camp. The town shows the same direction: a narrow bound leaves several camps, a wide one brings everyone together.',
+    limits:
+      'This is an illustration, not a replication. Six residents cannot test the floor(1 / (2 × tolerance)) rule: at 0.2 they ended in three or four camps in every seed we tried, not two. They start evenly spaced from 15% to 85% instead of at random across 0 to 100%. They talk when they have the energy and the inclination, never during the dinner hour, and pick the neighbour they know least, instead of being paired at random every round. Project 01 counts only camps holding at least 5% of agents; here every group counts. Neither the town nor project 01 says anything about real people or language-model agents.',
+    check: 'At 0.2, project 01’s 500 agents always ended in exactly two camps. How many did your six residents end in, and why might a small town differ?',
+    source: 'https://github.com/MGCT/simulation/blob/main/01-opinion-dynamics/RESULTS.md',
+    sourceLabel: 'Read project 01’s results',
+    targetTurns: 36,
   },
 ];

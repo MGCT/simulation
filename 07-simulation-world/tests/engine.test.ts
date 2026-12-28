@@ -293,7 +293,7 @@ test('settings are clamped, interventions logged, and invalid numbers fail witho
     assert.throws(() => stepWorld(start, invalid));
   }
   for (const invalid of [-1, 0.5, 1001]) assert.throws(() => stepWorld(start, invalid));
-  assert.throws(() => createWorld(1, 7));
+  assert.throws(() => createWorld(1, 8));
   assert.throws(() => updateConfig(start, { reflection: 'yes' } as never));
   assert.throws(() => setLocationClosed(start, 'moon' as never, true));
   assert.deepEqual(start, createWorld());

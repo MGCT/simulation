@@ -22,6 +22,11 @@ const MAX_MEMORIES = 256;
 const MAX_EVENTS = 1200;
 const MAX_METRICS = 1000;
 const MAX_TURN = 1_000_000;
+/** Lessons 1-6 are the original guides; lesson 7 ties the town to project 01. */
+export const LESSON_COUNT = 7;
+export const OPINION_LESSON = 7;
+/** Project 01's cluster rule: sorted opinions split where neighbours are more than 0.02 apart. */
+export const CAMP_GAP = 0.02;
 const IDS = ['ada', 'ben', 'cara', 'dev', 'eli', 'fran'];
 const JOBS: LocationId[] = ['cafe', 'workshop', 'library', 'garden', 'square', 'homes'];
 const LIMITS = {
@@ -35,6 +40,18 @@ export const DEFAULT_CONFIG: Config = Object.freeze({
 });
 
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
+
+/**
+ * Count opinion camps with project 01's rule (metrics.clusters, gap 0.02). Project 01
+ * also drops groups under 5% of agents; with six residents every group is above that.
+ */
+export function opinionCamps(opinions: readonly number[], gap = CAMP_GAP): number {
+  if (!opinions.length) return 0;
+  const sorted = [...opinions].sort((a, b) => a - b);
+  let camps = 1;
+  for (let i = 1; i < sorted.length; i++) if (sorted[i] - sorted[i - 1] > gap) camps++;
+  return camps;
+}
 function integer(value: unknown, label: string, min: number, max: number): number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) {
     throw new RangeError(`${label} must be an integer between ${min} and ${max}`);
@@ -90,10 +107,13 @@ function decide(world: World, agent: Agent, action: EventKind, text: string, rec
 
 export function createWorld(seed = 42, lesson = 6): World {
   integer(seed, 'seed', -Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
-  integer(lesson, 'lesson', 1, 6);
+  integer(lesson, 'lesson', 1, LESSON_COUNT);
   // Each lesson keeps the entire town and its routines. Only the mechanism under study changes.
-  const config = { ...DEFAULT_CONFIG, memoryDepth: lesson >= 5 ? 8 : 6,
-    reflection: lesson >= 5, encounterMode: 'local' as const };
+  // Lesson 7 mirrors project 01's Deffuant-Weisbuch setup: anyone can meet anyone
+  // (random encounters) and a listening pair meets in the middle (mu = susceptibility = 0.5).
+  const config: Config = lesson === OPINION_LESSON
+    ? { ...DEFAULT_CONFIG, memoryDepth: 6, reflection: false, encounterMode: 'random', susceptibility: 0.5, confidenceBound: 0.5 }
+    : { ...DEFAULT_CONFIG, memoryDepth: lesson >= 5 ? 8 : 6, reflection: lesson >= 5, encounterMode: 'local' };
   const names = ['Ada', 'Ben', 'Cara', 'Dev', 'Eli', 'Fran'];
   const roles = ['organiser', 'maker', 'librarian', 'gardener', 'designer', 'teacher'];
   const colors = ['#dc805a', '#578dad', '#b19950', '#709d6d', '#9d7aa7', '#c77788'];
@@ -132,15 +152,21 @@ export function retrieveMemories(agent: Agent, world: World, query = ''): { memo
   }).sort((a, b) => b.score - a.score || b.memory.turn - a.memory.turn || (a.memory.id < b.memory.id ? -1 : a.memory.id > b.memory.id ? 1 : 0)).slice(0, depth);
 }
 
-/** Conversations/reflections are totals within the retained, bounded event window. */
+/**
+ * Conversations/reflections are totals within the retained, bounded event window.
+ * Only the opinion lesson also records every resident's opinion per turn (canonical
+ * resident order), so lessons 1-6 keep their original metrics and saves.
+ */
 export function summarize(world: World): Metrics {
   const mean = world.agents.reduce((s, a) => s + a.opinion, 0) / world.agents.length;
-  return { turn: world.turn, informed: world.agents.filter(a => a.knowsDinner).length,
+  const metrics: Metrics = { turn: world.turn, informed: world.agents.filter(a => a.knowsDinner).length,
     attended: world.agents.filter(a => a.attended).length,
     conversations: world.events.filter(e => e.kind === 'talk' || e.kind === 'invite').length,
     reflections: world.events.filter(e => e.kind === 'reflect').length,
     dispersion: Math.sqrt(world.agents.reduce((s, a) => s + (a.opinion - mean) ** 2, 0) / world.agents.length),
     meanEnergy: world.agents.reduce((s, a) => s + a.energy, 0) / world.agents.length };
+  if (world.lesson === OPINION_LESSON) metrics.opinions = world.agents.map(a => a.opinion);
+  return metrics;
 }
 function refreshMetrics(world: World): void {
   if (world.metrics.at(-1)?.turn === world.turn) world.metrics.pop();
@@ -538,18 +564,28 @@ export function parseWorld(value: unknown): World {
   if (agents.length !== 6 || unique(agents.map(a => a.id), 'agent').length !== 6) throw new TypeError('Expected six residents');
   // Canonical order makes policy conflict resolution independent of object/array order in a save.
   agents.sort((a, b) => IDS.indexOf(a.id) - IDS.indexOf(b.id));
+  const lesson = integer(v.lesson, 'lesson', 1, LESSON_COUNT);
   const metrics: Metrics[] = list(v.metrics, 'metrics', MAX_METRICS).map(item => {
     const m = record(item, 'metrics');
-    return { turn: integer(m.turn, 'metrics turn', 0, turn), informed: integer(m.informed, 'informed', 0, 6),
+    const result: Metrics = { turn: integer(m.turn, 'metrics turn', 0, turn), informed: integer(m.informed, 'informed', 0, 6),
       attended: integer(m.attended, 'attended', 0, 6), conversations: integer(m.conversations, 'conversations', 0, MAX_EVENTS),
       reflections: integer(m.reflections, 'reflections', 0, MAX_EVENTS), dispersion: num(m.dispersion, 'dispersion'), meanEnergy: num(m.meanEnergy, 'meanEnergy', 0, 100) };
+    if (lesson === OPINION_LESSON) {
+      const opinions = list(m.opinions, 'recorded opinions', 6).map(o => num(o, 'recorded opinion'));
+      if (opinions.length !== 6) throw new TypeError('Expected six recorded opinions');
+      result.opinions = opinions;
+    } else if (Object.hasOwn(m, 'opinions')) throw new TypeError('Recorded opinions belong to the opinion lesson only');
+    return result;
   });
   if (!metrics.length || metrics.at(-1)!.turn !== turn) throw new TypeError('Missing current metrics');
   for (let i = 1; i < metrics.length; i++) if (metrics[i].turn !== metrics[i - 1].turn + 1) throw new TypeError('Metrics out of order');
   const world: World = { version: 1, seed: integer(v.seed, 'seed', 0, 0xffffffff), rng: integer(v.rng, 'rng', 0, 0xffffffff), turn,
-    lesson: integer(v.lesson, 'lesson', 1, 6), config, agents, events,
+    lesson, config, agents, events,
     closedLocations: unique(list(v.closedLocations, 'closedLocations', 6).map(l => member(l, LOCATIONS, 'closed location')), 'closed location'), metrics };
   const current = summarize(world);
-  if (Object.keys(current).some(k => Math.abs(current[k as keyof Metrics] - metrics.at(-1)![k as keyof Metrics]) > 1e-9)) throw new TypeError('Current metrics do not match world');
+  const last = metrics.at(-1)!;
+  const scalar = (['turn', 'informed', 'attended', 'conversations', 'reflections', 'dispersion', 'meanEnergy'] as const);
+  if (scalar.some(k => Math.abs(current[k] - last[k]) > 1e-9)
+    || (current.opinions ?? []).some((o, i) => Math.abs(o - last.opinions![i]) > 1e-9)) throw new TypeError('Current metrics do not match world');
   return world;
 }
