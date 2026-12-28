@@ -21,6 +21,12 @@ from __future__ import annotations
 
 import json
 import os
+
+# One BLAS thread per worker process: the matrices are small, and several
+# multi-threaded workers on one machine slow each other down badly.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
