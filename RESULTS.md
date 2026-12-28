@@ -32,6 +32,10 @@ estimates, so check current provider pricing before spending anything.
 
 `./check_all.sh results` fails if any number differs from the committed copy
 by more than 0.002 (last-digit round-off differs between platforms). The
+exception is 03's full-Bayes file: MCMC chains on another platform are
+different but equally valid draws, so that file is compared within Monte
+Carlo error (0.02, or 5% of the value) and per-chain diagnostics are not
+compared; see its page. The
 two parallel results scripts (03's full-Bayes page and 06) take about a
 minute each with four cores. Each project's page also gives its single
 command.

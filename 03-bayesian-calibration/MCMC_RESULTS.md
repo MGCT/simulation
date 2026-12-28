@@ -18,6 +18,13 @@ Reproduce (about 35 seconds with 8 cores, two minutes with 4):
 uv run --locked --project 03-bayesian-calibration python 03-bayesian-calibration/make_mcmc_results.py
 ```
 
+On the same platform the numbers reproduce to the last printed digit. On a
+different platform (another maths library) the same seeds give different,
+equally valid chains, because a Hamiltonian trajectory amplifies last-digit
+round-off; the headline numbers then agree within Monte Carlo error, and
+`tools/compare_results.py` checks this file with that looser tolerance
+(0.02, or 5% of the value) and skips per-chain diagnostics.
+
 ## Terms used below
 
 - **MCMC / HMC.** Markov chain Monte Carlo draws samples whose distribution

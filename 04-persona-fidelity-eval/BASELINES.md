@@ -66,7 +66,7 @@ judgement calls for reading the chart, not tests.
 | Real (other half) | 1.37 | 1.00 | 0.99 | 0.07 | 1.00 | 0.99 | 1.00 |
 | Independent marginals | 1.90 | 1.00 | **0.00** | **0.78** | **0.23** | **0.43** | **−0.01** |
 | Cell marginals | 1.63 | 1.00 | **0.15** (0.13 to 0.17) | **0.69** | **0.09** | 0.99 | 0.97 |
-| Gaussian copula | 1.45 | 1.00 | 0.90 (0.86 to 0.94) | 0.11 | 0.99 | 0.99 | 0.97 |
+| Gaussian copula | 1.46 | 1.00 | 0.90 (0.87 to 0.94) | 0.11 | 1.00 | 0.99 | 0.93 |
 | Stereotype | **7.49** (6.8 to 8.4) | **0.76** | 1.12 | **1.07** | **0.09** | 1.00 | **2.60** (2.4 to 2.9) |
 
 Mean absolute shift is between 0.03 and 0.04 for every generator,
@@ -101,10 +101,13 @@ so that metric is quiet throughout, as it should be.
 
 With this missingness design (non-response depends on education, which
 the generators see), masking the synthetic answers makes little
-difference: for one extra set of copula draws per population, W1 / floor is
-1.61 masked and 1.37 unmasked, mean |shift| 0.035 and 0.028, structure
-slope 0.90 both ways; unmasked is slightly better only because more
-synthetic answers means less sampling noise. Masking is kept so that the
+difference to the structure: for one extra set of copula draws per
+population, the structure slope is 0.91 masked and unmasked. The marginal
+scores move more, for a mechanical reason: the copula maps each item onto
+the training half's answer distribution by rank, so unmasked its marginals
+are exactly the training marginals (W1 / floor 1.37, the same as the real
+other half), and masking thins them non-randomly, giving 1.51 (mean
+|shift| 0.033 against 0.028). Masking is kept so that the
 comparison stays fair when non-response is less benign.
 
 ## Checks and independent re-derivations
@@ -121,7 +124,7 @@ comparison stays fair when non-response is less benign.
   zero; the largest of 66 is 0.010 in absolute value, and the structure
   slope above is −0.004;
 - the copula reproduces each item's answer distribution to 0.0001 and
-  keeps the structure (slope 0.91 on this population); the stereotype
+  keeps the structure (slope 0.90 on this population); the stereotype
   shows the designed spread and gradient distortions;
 - masking reproduces the real missing pattern; the spread ratio equals 1
   and 0.5 on tables constructed to have those values; two real halves sit

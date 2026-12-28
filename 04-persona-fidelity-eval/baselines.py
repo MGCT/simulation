@@ -155,7 +155,10 @@ def gaussian_copula(train, target, items, rng):
     w, v = np.linalg.eigh(cov)
     cov = (v * np.maximum(w, 1e-6)) @ v.T          # nearest positive-definite fix
     Xt = _design(target)
-    Zt = Xt @ B + rng.multivariate_normal(np.zeros(len(items)), cov, len(target))
+    # Cholesky rather than rng.multivariate_normal: the latter factorises with an
+    # SVD whose signs depend on the LAPACK build, so draws would differ by platform.
+    chol = np.linalg.cholesky(cov)
+    Zt = Xt @ B + rng.standard_normal((len(target), len(items))) @ chol.T
     out = target[DEMOS].copy()
     for j, c in enumerate(items):
         # Quantile-map so each item's answer distribution matches training.

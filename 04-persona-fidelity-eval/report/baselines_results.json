@@ -152,44 +152,44 @@
     },
     "gaussian_copula": {
       "w1_over_floor": {
-        "mean": 1.4476,
-        "min": 1.1801,
-        "max": 1.8384
+        "mean": 1.4628,
+        "min": 1.3119,
+        "max": 1.8539
       },
       "mean_abs_shift": {
-        "mean": 0.0304,
-        "min": 0.0213,
-        "max": 0.042
+        "mean": 0.0315,
+        "min": 0.0245,
+        "max": 0.0448
       },
       "spread_ratio": {
-        "mean": 1.0015,
-        "min": 0.9943,
-        "max": 1.0164
+        "mean": 1.0025,
+        "min": 0.9958,
+        "max": 1.0196
       },
       "structure_slope": {
-        "mean": 0.9016,
-        "min": 0.8632,
-        "max": 0.9368
+        "mean": 0.9047,
+        "min": 0.873,
+        "max": 0.9386
       },
       "frobenius": {
-        "mean": 0.1128,
-        "min": 0.0931,
-        "max": 0.1391
+        "mean": 0.1071,
+        "min": 0.0824,
+        "max": 0.1282
       },
       "pc1_congruence": {
-        "mean": 0.994,
-        "min": 0.9824,
+        "mean": 0.9974,
+        "min": 0.9921,
         "max": 0.9995
       },
       "sign_agreement": {
-        "mean": 0.9889,
+        "mean": 0.9944,
         "min": 0.9722,
         "max": 1.0
       },
       "coef_ratio": {
-        "mean": 0.9721,
-        "min": 0.9268,
-        "max": 1.0283
+        "mean": 0.9311,
+        "min": 0.8923,
+        "max": 1.0253
       }
     },
     "stereotype": {
@@ -236,13 +236,13 @@
     },
     "gaussian_copula_masked_again": {
       "w1_over_floor": {
-        "mean": 1.6058
+        "mean": 1.5068
       },
       "mean_abs_shift": {
-        "mean": 0.035
+        "mean": 0.0325
       },
       "structure_slope": {
-        "mean": 0.9026
+        "mean": 0.912
       }
     },
     "gaussian_copula_unmasked": {
@@ -253,7 +253,7 @@
         "mean": 0.0275
       },
       "structure_slope": {
-        "mean": 0.9036
+        "mean": 0.9077
       }
     }
   },
@@ -342,14 +342,14 @@
         "coef_ratio": 0.9421
       },
       "gaussian_copula": {
-        "w1_over_floor": 1.1801,
-        "mean_abs_shift": 0.0269,
-        "spread_ratio": 0.9988,
-        "structure_slope": 0.9011,
-        "frobenius": 0.0931,
+        "w1_over_floor": 1.3597,
+        "mean_abs_shift": 0.0317,
+        "spread_ratio": 1.0004,
+        "structure_slope": 0.8988,
+        "frobenius": 0.0967,
         "pc1_congruence": 0.9995,
         "sign_agreement": 0.9722,
-        "coef_ratio": 0.9268
+        "coef_ratio": 0.8923
       },
       "stereotype": {
         "w1_over_floor": 8.1266,
@@ -362,24 +362,24 @@
         "coef_ratio": 2.5113
       },
       "gaussian_copula_masked_again": {
-        "w1_over_floor": 1.493,
-        "mean_abs_shift": 0.0327,
-        "spread_ratio": 0.9931,
-        "structure_slope": 0.8968,
-        "frobenius": 0.1137,
-        "pc1_congruence": 0.9968,
-        "sign_agreement": 0.9722,
-        "coef_ratio": 0.8683
+        "w1_over_floor": 1.3039,
+        "mean_abs_shift": 0.0293,
+        "spread_ratio": 0.9985,
+        "structure_slope": 0.9161,
+        "frobenius": 0.0959,
+        "pc1_congruence": 0.9989,
+        "sign_agreement": 1.0,
+        "coef_ratio": 0.9233
       },
       "gaussian_copula_unmasked": {
         "w1_over_floor": 1.2719,
         "mean_abs_shift": 0.0241,
         "spread_ratio": 0.9964,
-        "structure_slope": 0.8998,
-        "frobenius": 0.0976,
-        "pc1_congruence": 0.9979,
+        "structure_slope": 0.9101,
+        "frobenius": 0.094,
+        "pc1_congruence": 0.9994,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.8947
+        "coef_ratio": 0.9238
       }
     },
     {
@@ -414,14 +414,14 @@
         "coef_ratio": 1.0289
       },
       "gaussian_copula": {
-        "w1_over_floor": 1.3176,
-        "mean_abs_shift": 0.0213,
-        "spread_ratio": 1.0005,
-        "structure_slope": 0.8886,
-        "frobenius": 0.1153,
-        "pc1_congruence": 0.9993,
-        "sign_agreement": 0.9722,
-        "coef_ratio": 0.9953
+        "w1_over_floor": 1.3119,
+        "mean_abs_shift": 0.0249,
+        "spread_ratio": 0.996,
+        "structure_slope": 0.873,
+        "frobenius": 0.1282,
+        "pc1_congruence": 0.9984,
+        "sign_agreement": 1.0,
+        "coef_ratio": 0.8934
       },
       "stereotype": {
         "w1_over_floor": 8.4008,
@@ -434,24 +434,24 @@
         "coef_ratio": 2.731
       },
       "gaussian_copula_masked_again": {
-        "w1_over_floor": 1.4276,
-        "mean_abs_shift": 0.0278,
-        "spread_ratio": 0.9933,
-        "structure_slope": 0.8742,
-        "frobenius": 0.1272,
-        "pc1_congruence": 0.9991,
-        "sign_agreement": 1.0,
-        "coef_ratio": 1.0116
+        "w1_over_floor": 1.5255,
+        "mean_abs_shift": 0.0304,
+        "spread_ratio": 0.9989,
+        "structure_slope": 0.887,
+        "frobenius": 0.1264,
+        "pc1_congruence": 0.9975,
+        "sign_agreement": 0.9444,
+        "coef_ratio": 1.0273
       },
       "gaussian_copula_unmasked": {
         "w1_over_floor": 1.1769,
         "mean_abs_shift": 0.0188,
         "spread_ratio": 0.9973,
-        "structure_slope": 0.8791,
-        "frobenius": 0.1226,
-        "pc1_congruence": 0.9983,
-        "sign_agreement": 1.0,
-        "coef_ratio": 1.0264
+        "structure_slope": 0.8714,
+        "frobenius": 0.135,
+        "pc1_congruence": 0.9969,
+        "sign_agreement": 0.9722,
+        "coef_ratio": 1.0306
       }
     },
     {
@@ -486,14 +486,14 @@
         "coef_ratio": 1.048
       },
       "gaussian_copula": {
-        "w1_over_floor": 1.227,
-        "mean_abs_shift": 0.0232,
-        "spread_ratio": 1.0164,
-        "structure_slope": 0.9368,
-        "frobenius": 0.1028,
-        "pc1_congruence": 0.9991,
+        "w1_over_floor": 1.3351,
+        "mean_abs_shift": 0.0245,
+        "spread_ratio": 1.0196,
+        "structure_slope": 0.9262,
+        "frobenius": 0.1013,
+        "pc1_congruence": 0.9921,
         "sign_agreement": 1.0,
-        "coef_ratio": 1.0283
+        "coef_ratio": 1.0253
       },
       "stereotype": {
         "w1_over_floor": 7.0877,
@@ -506,24 +506,24 @@
         "coef_ratio": 2.8503
       },
       "gaussian_copula_masked_again": {
-        "w1_over_floor": 1.2477,
-        "mean_abs_shift": 0.0207,
-        "spread_ratio": 1.022,
-        "structure_slope": 0.9415,
-        "frobenius": 0.083,
-        "pc1_congruence": 0.9993,
+        "w1_over_floor": 1.2122,
+        "mean_abs_shift": 0.021,
+        "spread_ratio": 1.016,
+        "structure_slope": 0.9456,
+        "frobenius": 0.0842,
+        "pc1_congruence": 0.9954,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.9654
+        "coef_ratio": 1.0215
       },
       "gaussian_copula_unmasked": {
         "w1_over_floor": 1.2481,
         "mean_abs_shift": 0.0229,
         "spread_ratio": 1.0193,
-        "structure_slope": 0.9453,
-        "frobenius": 0.0761,
-        "pc1_congruence": 0.9991,
+        "structure_slope": 0.9482,
+        "frobenius": 0.0831,
+        "pc1_congruence": 0.9973,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.9857
+        "coef_ratio": 1.0138
       }
     },
     {
@@ -558,14 +558,14 @@
         "coef_ratio": 0.8613
       },
       "gaussian_copula": {
-        "w1_over_floor": 1.6746,
-        "mean_abs_shift": 0.0387,
-        "spread_ratio": 0.9974,
-        "structure_slope": 0.9182,
-        "frobenius": 0.1136,
-        "pc1_congruence": 0.9824,
+        "w1_over_floor": 1.4532,
+        "mean_abs_shift": 0.0317,
+        "spread_ratio": 0.9958,
+        "structure_slope": 0.9386,
+        "frobenius": 0.0824,
+        "pc1_congruence": 0.9992,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.9298
+        "coef_ratio": 0.9049
       },
       "stereotype": {
         "w1_over_floor": 7.0734,
@@ -578,24 +578,24 @@
         "coef_ratio": 2.3625
       },
       "gaussian_copula_masked_again": {
-        "w1_over_floor": 1.9272,
-        "mean_abs_shift": 0.0456,
-        "spread_ratio": 1.0017,
-        "structure_slope": 0.9229,
-        "frobenius": 0.1011,
-        "pc1_congruence": 0.997,
-        "sign_agreement": 1.0,
-        "coef_ratio": 0.9139
+        "w1_over_floor": 1.6401,
+        "mean_abs_shift": 0.036,
+        "spread_ratio": 0.9987,
+        "structure_slope": 0.9178,
+        "frobenius": 0.1273,
+        "pc1_congruence": 0.9983,
+        "sign_agreement": 0.9722,
+        "coef_ratio": 0.7616
       },
       "gaussian_copula_unmasked": {
         "w1_over_floor": 1.514,
         "mean_abs_shift": 0.0336,
         "spread_ratio": 0.999,
-        "structure_slope": 0.918,
-        "frobenius": 0.1035,
-        "pc1_congruence": 0.9958,
-        "sign_agreement": 1.0,
-        "coef_ratio": 0.8775
+        "structure_slope": 0.9204,
+        "frobenius": 0.1167,
+        "pc1_congruence": 0.9984,
+        "sign_agreement": 0.9722,
+        "coef_ratio": 0.8202
       }
     },
     {
@@ -630,14 +630,14 @@
         "coef_ratio": 0.9897
       },
       "gaussian_copula": {
-        "w1_over_floor": 1.8384,
-        "mean_abs_shift": 0.042,
-        "spread_ratio": 0.9943,
-        "structure_slope": 0.8632,
-        "frobenius": 0.1391,
-        "pc1_congruence": 0.9898,
+        "w1_over_floor": 1.8539,
+        "mean_abs_shift": 0.0448,
+        "spread_ratio": 1.0006,
+        "structure_slope": 0.8867,
+        "frobenius": 0.1267,
+        "pc1_congruence": 0.998,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.9804
+        "coef_ratio": 0.9395
       },
       "stereotype": {
         "w1_over_floor": 6.7618,
@@ -650,24 +650,24 @@
         "coef_ratio": 2.545
       },
       "gaussian_copula_masked_again": {
-        "w1_over_floor": 1.9334,
-        "mean_abs_shift": 0.0481,
-        "spread_ratio": 1.0032,
-        "structure_slope": 0.8775,
-        "frobenius": 0.1438,
-        "pc1_congruence": 0.9927,
+        "w1_over_floor": 1.8525,
+        "mean_abs_shift": 0.0456,
+        "spread_ratio": 0.9991,
+        "structure_slope": 0.8936,
+        "frobenius": 0.1194,
+        "pc1_congruence": 0.9914,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.9429
+        "coef_ratio": 0.9238
       },
       "gaussian_copula_unmasked": {
         "w1_over_floor": 1.6503,
         "mean_abs_shift": 0.0381,
         "spread_ratio": 0.9976,
-        "structure_slope": 0.876,
-        "frobenius": 0.1308,
-        "pc1_congruence": 0.9983,
+        "structure_slope": 0.8883,
+        "frobenius": 0.1167,
+        "pc1_congruence": 0.9925,
         "sign_agreement": 1.0,
-        "coef_ratio": 0.936
+        "coef_ratio": 0.9598
       }
     }
   ]
