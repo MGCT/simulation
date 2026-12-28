@@ -8,6 +8,7 @@ From this directory:
 npm ci
 npm run check
 npm run explore:experiment -- --seeds 42,73,101 --turns 168
+npx tsx scripts/opinion-camps.ts      # lesson 7 camp counts, seeds 1-40 (about 10 seconds)
 ```
 
 `npm run check` runs the TypeScript build and production bundle, the Node engine/provider/experiment tests (`npm test`) and the React interaction tests (`npm run test:ui`). Everything is deterministic and offline; no model calls are made.
@@ -45,6 +46,24 @@ Found and fixed: at 390px the Learn map's decorative caption overlapped the "Sel
 Desktop Google Chrome (not headless shell) driven by Playwright against `vite` and the optional policy server (`src/server.ts`, no provider configured), at 1280×800 and 390×844. Flows exercised at both widths: step, checkpoint, lower food production, advance 24 hours, compare (food fell by 6.1 units against the baseline), Escape to close, play and pause, select a resident on the map, switch to Learn, step, open and close Settings, and switch back.
 
 Found and fixed: the page requested a missing `/favicon.ico` (404 in the console; an inline SVG icon is now declared); the event feed read "All 1 are retained" on a fresh world; Learn settings told users to start the server even when it was already running without a model (the two cases now show different guidance, and a stray space before a full stop was removed). Explore had no first-run explanation of what the world is or what to try; a dismissible "New here?" card now gives three concrete steps and points to Learn, and stays dismissed once closed. After the changes: no console errors or failed requests, no horizontal overflow at either width. Production build, 61 Node tests and 29 UI tests pass.
+
+## Lesson 7 (bounded confidence) — 28 December 2026
+
+Lesson 7 lets a learner run project 01's Deffuant-Weisbuch rule in the town. The opinion update itself was already in the engine (pairs within the confidence bound each move by the susceptibility share of their gap, from the same pre-turn snapshot); the lesson sets project 01's parameters (susceptibility 0.5 = mu, random encounters = complete graph) and adds a per-turn record of the six opinions, a camp count using project 01's gap rule (0.02) and a small chart. The README maps each parameter and lists where the town differs from project 01.
+
+What was checked, and how:
+
+- **Lessons 1–6 are unchanged.** Before any edit, the JSON of 60-turn histories was hashed for lessons 1–6 and seeds 0, 42, 73, 101 and 871 (30 runs). After the change all 30 digests are identical. The recorded opinions are written only for lesson 7, so lesson 1–6 metrics and saves keep their shape. A new test pins the combined digest for seeds 42, 73 and 101. One existing assertion changed: the settings test used `createWorld(1, 7)` as its out-of-range lesson and now uses 8.
+- **The rule matches project 01.** Engine tests drive reciprocal talks directly: a pair 0.12 apart under a 0.15 bound meets at the midpoint; a pair 0.5 apart does not move; susceptibility 0.25 moves each partner a quarter of the gap.
+- **Determinism and storage.** Lesson 7 replays identically across batch splits and JSON save/restore; a different seed gives a different history. Saves with a missing, short, out-of-range or inconsistent opinion record are rejected, as is an opinion record on a lesson 1–6 save. After 1,005 turns the metrics window still holds exactly 1,000 samples.
+- **The promised outcome.** For seeds 42, 73, 101, 7 and 2026 (named in the tests): bound 0.5 ends in one camp, bound 0.15 in three or four, 36 more turns change nothing, bound 0.1 leaves every opinion where it started (the starting gap is 0.14), and camps never increase as the bound rises through 0.1, 0.15, 0.2, 0.25, 0.3 and 0.5. Over seeds 1–40 (`scripts/opinion-camps.ts`), mean camps after 36 turns are 6.00, 3.40, 3.40, 2.50, 1.93, 1.57, 1.48 and 1.00 for bounds 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40 and 0.50; counts at turn 36 equal those at turn 72, and a one-off run to turn 200 agreed.
+- **Why the evenly spaced start.** A design trial with six uniform random starting opinions (as in project 01's 500-agent runs) left two camps at bound 0.5 in 17 of 40 seeds, so a single seed often hid the trend. The lesson keeps the town's existing start (0.15 to 0.85 in steps of 0.14) and says so in its guide. With that start and susceptibility 0.5, every gap is a multiple of 0.07 divided by a power of two, so among the slider's 0.05 steps only 0.35 and 0.70 can equal a gap exactly; the town's ≤ test (project 01 uses <) then decides it, the same way every run.
+- **Interface.** Vitest tests select lesson 7, check its starting controls and readout, run the guide's experiment for seed 42 (three camps at 0.15 against one in the Compare baseline), check the guide's limits note and project 01 link, the 36-turn gate on Mark as explored, notes in the guide and notebook, and progress out of seven lessons after a remount. The CLI was run with `--lesson 7 --turns 36` and interactively (checkpoint, `set confidenceBound 0.15`, `step 36`, `compare`, `guide`).
+- **Browser.** Chrome Headless Shell (Playwright build 1259) against `vite` at 1440×900 and 390×844: the lesson's start, guide (top, limits, link), mid-run and end of the 0.15 experiment, Compare and notebook, plus a 0.25 run at turns 6 and 36. No console errors, warnings or failed requests; no horizontal overflow; the readout's text contrast is 6.8:1 or better at 10–12px.
+
+After the changes: production build, 68 Node tests and 32 UI tests pass.
+
+Not established by this lesson: anything about whether learners understand bounded confidence better after using it; anything about project 01's floor(1/(2 eps)) rule, which needs many more agents than six; anything about people or language-model agents.
 
 ## Not checked
 
