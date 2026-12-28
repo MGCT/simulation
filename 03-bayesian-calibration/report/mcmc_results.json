@@ -806,6 +806,21 @@
       "11-30": 56,
       "31+": 34
     },
+    "eb_worst_context": {
+      "seed": 0,
+      "context": 7,
+      "eb_estimate": 13.7417,
+      "fb_posterior_mean": 4.6006,
+      "truth": 4.4363,
+      "training_ratings": 11,
+      "rating_counts_1_to_5": [
+        0,
+        0,
+        0,
+        0,
+        11
+      ]
+    },
     "rhat_max": 1.0116,
     "fits": 6,
     "fits_rhat_above_1.01": 1,

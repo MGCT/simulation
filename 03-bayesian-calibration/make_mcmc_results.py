@@ -210,7 +210,13 @@ def task_rare(seed):
     pt = P.category_probs(panel.alpha[t_resp] + panel.beta[t_ctx], panel.cut)
     t_y = (rng.random(len(t_ctx))[:, None] > np.cumsum(pt, axis=1)[:, :-1]).sum(axis=1)
     ctx_n = np.bincount(c, minlength=panel.n_ctx)
+    worst = int(np.argmax(np.abs(fits["eb"].beta - panel.beta)))
+    out_worst = {"seed": seed, "context": worst, "eb_estimate": fits["eb"].beta[worst],
+                 "fb_posterior_mean": fits["fb"].params["beta"][:, worst].mean(),
+                 "truth": panel.beta[worst], "training_ratings": int(ctx_n[worst]),
+                 "rating_counts_1_to_5": np.bincount(y[c == worst], minlength=5).tolist()}
     out = {"diagnostics": list(diags.values()), "ctx_n": ctx_n, "t_ctx": t_ctx, "y": t_y,
+           "worst": out_worst,
            "beta_true": panel.beta, "models": {},
            "oracle_probs": pt}
     for k, f in fits.items():
@@ -317,6 +323,8 @@ def aggregate_rare(tasks):
             m["beta_80_interval_coverage"] = float(np.mean(np.concatenate(
                 [t["models"][k]["beta_hit"] for t in tasks])))
         res["models"][k] = m
+    res["eb_worst_context"] = max((t["worst"] for t in tasks),
+                                  key=lambda w: abs(w["eb_estimate"] - w["truth"]))
     diag = [d for t in tasks for d in t["diagnostics"]]
     res["rhat_max"] = max(d["rhat_max"] for d in diag)
     res["fits"] = len(diag)
