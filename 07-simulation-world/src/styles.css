@@ -194,12 +194,20 @@ input[type='checkbox'] {
 }
 .lesson-sidebar {
   border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
   min-height: 0;
 }
+/* The sidebar fills the first screen below the mode bar (53px) and top bar (72px)
+   and stays in view while the page scrolls; the lesson list scrolls inside it. */
+.sidebar-panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 125px);
+  min-height: 420px;
+}
 .course-heading {
-  padding: 33px 25px 23px;
+  padding: 22px 25px 14px;
 }
 .eyebrow {
   font-size: 10px;
@@ -219,14 +227,14 @@ input[type='checkbox'] {
   line-height: 1.38;
   letter-spacing: -0.6px;
   font-weight: 600;
-  margin: 14px 0 12px;
+  margin: 12px 0 8px;
 }
 .course-heading p {
   font-size: 12px;
   color: var(--muted);
 }
 .course-progress {
-  padding: 0 25px 26px;
+  padding: 0 25px 16px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -251,17 +259,24 @@ input[type='checkbox'] {
   padding: 0 11px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #50624d transparent;
 }
 .lesson-link {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 11px;
   text-align: left;
-  padding: 15px 11px;
+  padding: 9px 11px;
   border: 1px solid transparent;
   border-radius: 7px;
-  min-height: 76px;
   position: relative;
 }
 .lesson-link:hover {
@@ -318,14 +333,17 @@ input[type='checkbox'] {
   right: 7px;
 }
 .sidebar-bottom {
-  margin: auto 24px 26px;
-  padding-top: 35px;
+  flex: none;
+  margin: 0 24px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   font-size: 11px;
 }
 .tiny-town {
-  display: block;
+  display: inline-flex;
+  vertical-align: -5px;
   color: #91ac80;
-  margin: 8px 0 12px;
+  margin-right: 8px;
 }
 .sidebar-bottom strong {
   font-weight: 500;
@@ -1805,6 +1823,14 @@ input[type='checkbox'] {
     bottom: 24px;
   }
 }
+/* Shorter laptop screens: keep the card's title and link, drop the two taglines,
+   so more of the lesson list fits. */
+@media (max-height: 820px) and (min-width: 651px) {
+  .course-heading p,
+  .sidebar-bottom p {
+    display: none;
+  }
+}
 @media (min-width: 1600px) {
   .app-shell {
     grid-template-columns: 255px minmax(600px, 1fr) 335px;
@@ -1842,13 +1868,7 @@ input[type='checkbox'] {
     font-size: 12px;
   }
   .course-heading {
-    padding-top: 40px;
-  }
-  .lesson-link {
-    min-height: 84px;
-  }
-  .sidebar-bottom {
-    margin-bottom: 35px;
+    padding-top: 34px;
   }
 }
 @media (max-width: 1250px) {
@@ -1865,7 +1885,7 @@ input[type='checkbox'] {
     padding-left: 19px;
     padding-right: 16px;
   }
-  .course-heading h2 {
+  .course-heading .course-title {
     font-size: 23px;
   }
   .course-progress {
@@ -2009,6 +2029,9 @@ input[type='checkbox'] {
   .lesson-sidebar {
     grid-row: 2/4;
   }
+  .sidebar-panel {
+    height: calc(100vh - 117px);
+  }
   .main-workspace {
     padding: 22px 20px;
   }
@@ -2021,7 +2044,7 @@ input[type='checkbox'] {
   .guide-button {
     font-size: 10px;
   }
-  .course-heading h2 {
+  .course-heading .course-title {
     font-size: 22px;
   }
   .course-heading {
@@ -2050,9 +2073,6 @@ input[type='checkbox'] {
   }
   .journal-events {
     height: 200px;
-  }
-  .sidebar-bottom {
-    margin-top: 35px;
   }
   .map-card {
     max-height: none;
@@ -2088,6 +2108,11 @@ input[type='checkbox'] {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
+  .sidebar-panel {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
   .course-heading,
   .course-progress,
   .sidebar-bottom {
@@ -2096,6 +2121,7 @@ input[type='checkbox'] {
   .lesson-nav {
     flex-direction: row;
     overflow-x: auto;
+    overflow-y: hidden;
     gap: 4px;
     padding: 8px 12px;
     scrollbar-width: none;

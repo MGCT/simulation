@@ -199,6 +199,7 @@ export default function App() {
   const [baseline, setBaseline] = useState<World | null>(null);
   const [compareBusy, setCompareBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const lessonNavRef = useRef<HTMLElement>(null);
   const advanceRef = useRef<() => void>(() => {});
   const worldRef = useRef(world);
   const busyRef = useRef(false);
@@ -254,6 +255,16 @@ export default function App() {
       previouslyFocused?.focus();
     };
   }, [panel]);
+  useEffect(() => {
+    // Keep the current lesson in view inside the scrolling lesson list, without moving the page.
+    const nav = lessonNavRef.current;
+    const active = nav?.querySelector<HTMLElement>('.lesson-link.active');
+    if (!nav || !active) return;
+    const fit = (start: number, size: number, scrolled: number, view: number) =>
+      start < scrolled ? start : start + size > scrolled + view ? start + size - view : scrolled;
+    nav.scrollTop = fit(active.offsetTop, active.offsetHeight, nav.scrollTop, nav.clientHeight);
+    nav.scrollLeft = fit(active.offsetLeft, active.offsetWidth, nav.scrollLeft, nav.clientWidth);
+  }, [lesson.id]);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(''), 4500);
@@ -465,55 +476,58 @@ export default function App() {
       </header>
 
       <aside className="lesson-sidebar">
-        <div className="course-heading">
-          <span className="eyebrow">YOUR FIELD GUIDE</span>
-          <strong className="course-title">
-            Little town.
-            <br />
-            Big questions.
-          </strong>
-          <p>Learn by changing the world.</p>
-        </div>
-        <div className="course-progress">
-          <span>
-            {completed.length} of {LESSONS.length} explored
-          </span>
-          <span>{Math.round((completed.length / LESSONS.length) * 100)}%</span>
-          <div>
-            <i style={{ width: `${(completed.length / LESSONS.length) * 100}%` }} />
+        <div className="sidebar-panel">
+          <div className="course-heading">
+            <span className="eyebrow">YOUR FIELD GUIDE</span>
+            <strong className="course-title">
+              Little town.
+              <br />
+              Big questions.
+            </strong>
+            <p>Learn by changing the world.</p>
           </div>
-        </div>
-        <nav className="lesson-nav" aria-label="Lessons">
-          {LESSONS.map(l => (
-            <button
-              key={l.id}
-              disabled={disabled}
-              className={`lesson-link ${l.id === lesson.id ? 'active' : ''}`}
-              onClick={() => startLesson(l.id)}
-            >
-              <span className={`lesson-number ${completed.includes(l.id) ? 'done' : ''}`}>
-                {completed.includes(l.id) ? <Check size={15} /> : `0${l.id}`}
-              </span>
-              <span>
-                <strong>{l.title}</strong>
-                <small>{l.short}</small>
-              </span>
-              {l.id === lesson.id && <ChevronRight size={14} />}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <span className="tiny-town">
-            <Sprout size={24} />
-          </span>
-          <strong>A world you can understand.</strong>
-          <p>
-            Six residents. Shared places.
-            <br />A new story every run.
-          </p>
-          <a href="https://arxiv.org/html/2304.03442v2" target="_blank" rel="noreferrer">
-            Inspired by Generative Agents <ArrowRight size={13} />
-          </a>
+          <div className="course-progress">
+            <span>
+              {completed.length} of {LESSONS.length} explored
+            </span>
+            <span>{Math.round((completed.length / LESSONS.length) * 100)}%</span>
+            <div>
+              <i style={{ width: `${(completed.length / LESSONS.length) * 100}%` }} />
+            </div>
+          </div>
+          <nav className="lesson-nav" aria-label="Lessons" ref={lessonNavRef}>
+            {LESSONS.map(l => (
+              <button
+                key={l.id}
+                disabled={disabled}
+                className={`lesson-link ${l.id === lesson.id ? 'active' : ''}`}
+                aria-current={l.id === lesson.id ? 'page' : undefined}
+                onClick={() => startLesson(l.id)}
+              >
+                <span className={`lesson-number ${completed.includes(l.id) ? 'done' : ''}`}>
+                  {completed.includes(l.id) ? <Check size={15} /> : `0${l.id}`}
+                </span>
+                <span>
+                  <strong>{l.title}</strong>
+                  <small>{l.short}</small>
+                </span>
+                {l.id === lesson.id && <ChevronRight size={14} />}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <span className="tiny-town">
+              <Sprout size={24} />
+            </span>
+            <strong>A world you can understand.</strong>
+            <p>
+              Six residents. Shared places.
+              <br />A new story every run.
+            </p>
+            <a href="https://arxiv.org/html/2304.03442v2" target="_blank" rel="noreferrer">
+              Inspired by Generative Agents <ArrowRight size={13} />
+            </a>
+          </div>
         </div>
       </aside>
 

@@ -41,3 +41,34 @@ describe('interface text', () => {
     expect(screen.getByText(`Prefer a guided route? The Learn tab has ${WORDS[LESSONS.length]} short lessons.`)).toBeTruthy();
   });
 });
+
+describe('lesson list', () => {
+  it('scrolls the list, not the page, so the current lesson stays in view', () => {
+    // jsdom has no layout: give each lesson a 60px row every 64px in a list 200px tall.
+    const row = (el: HTMLElement) => [...(el.parentElement?.children ?? [])].indexOf(el);
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('lesson-link') ? row(this) * 64 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('lesson-link') ? 60 : 0;
+    });
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockImplementation(function (this: Element) {
+      return this.classList.contains('lesson-nav') ? 200 : 0;
+    });
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const { unmount } = render(<App />);
+    const nav = screen.getByRole('navigation', { name: 'Lessons' });
+    expect(nav.scrollTop).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: /How far we listen/ }));
+    expect(screen.getByRole('button', { name: /How far we listen/ }).getAttribute('aria-current')).toBe('page');
+    expect(nav.scrollTop).toBe(6 * 64 + 60 - 200);
+    fireEvent.click(screen.getByRole('button', { name: /A society from simple rules/ }));
+    expect(nav.scrollTop).toBe(0);
+    // A reload restores the saved lesson and scrolls to it again.
+    fireEvent.click(screen.getByRole('button', { name: /How far we listen/ }));
+    unmount();
+    render(<App />);
+    expect(screen.getByRole('navigation', { name: 'Lessons' }).scrollTop).toBe(6 * 64 + 60 - 200);
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+});
