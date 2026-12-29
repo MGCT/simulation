@@ -1,0 +1,887 @@
+{
+  "provenance": "Simulated behavioural data with known response distributions; small NumPy models trained on CPU. Not a language model and not fine-tuning.",
+  "settings": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "studies": 6,
+    "conditions_per_study": 4,
+    "participants_per_cell": 500,
+    "split": "60% train, 20% validation, 20% test per cell; 'conditions' design holds out the last condition of every study",
+    "temperatures": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "interval": "95% t-interval over the 5 seeds",
+    "models": {
+      "oracle": "true probabilities (the best possible model)",
+      "cell_marginal": "cell histogram from training data (no individual information)",
+      "ridge": "linear regression, squared error",
+      "softmax_ce": "multinomial logistic, cross-entropy",
+      "softmax_hist": "multinomial logistic, cell-histogram objective",
+      "softmax_mix": "multinomial logistic, half cross-entropy, half histogram",
+      "mlp_early_stop": "MLP, cross-entropy, early-stopped",
+      "mlp_overfit": "MLP, cross-entropy, no early stopping or weight decay",
+      "mlp_overfit_temp": "the same MLP after temperature scaling"
+    }
+  },
+  "participants": {
+    "realised": {
+      "oracle|best guess": {
+        "accuracy": {
+          "mean": 0.7961,
+          "ci95": 0.0055
+        },
+        "wasserstein": {
+          "mean": 0.1268,
+          "ci95": 0.0084
+        }
+      },
+      "oracle|sample": {
+        "accuracy": {
+          "mean": 0.7169,
+          "ci95": 0.0087
+        },
+        "wasserstein": {
+          "mean": 0.041,
+          "ci95": 0.0039
+        }
+      },
+      "cell_marginal|best guess": {
+        "accuracy": {
+          "mean": 0.7632,
+          "ci95": 0.0081
+        },
+        "wasserstein": {
+          "mean": 0.2368,
+          "ci95": 0.0081
+        }
+      },
+      "cell_marginal|sample": {
+        "accuracy": {
+          "mean": 0.677,
+          "ci95": 0.0112
+        },
+        "wasserstein": {
+          "mean": 0.0481,
+          "ci95": 0.0086
+        }
+      },
+      "softmax_ce|best guess": {
+        "accuracy": {
+          "mean": 0.7935,
+          "ci95": 0.0076
+        },
+        "wasserstein": {
+          "mean": 0.1331,
+          "ci95": 0.0162
+        }
+      },
+      "softmax_ce|sample": {
+        "accuracy": {
+          "mean": 0.7165,
+          "ci95": 0.0092
+        },
+        "wasserstein": {
+          "mean": 0.0431,
+          "ci95": 0.0062
+        }
+      },
+      "softmax_hist|best guess": {
+        "accuracy": {
+          "mean": 0.7651,
+          "ci95": 0.0105
+        },
+        "wasserstein": {
+          "mean": 0.1849,
+          "ci95": 0.0136
+        }
+      },
+      "softmax_hist|sample": {
+        "accuracy": {
+          "mean": 0.6802,
+          "ci95": 0.0092
+        },
+        "wasserstein": {
+          "mean": 0.0463,
+          "ci95": 0.0078
+        }
+      },
+      "softmax_mix|best guess": {
+        "accuracy": {
+          "mean": 0.7932,
+          "ci95": 0.0075
+        },
+        "wasserstein": {
+          "mean": 0.1342,
+          "ci95": 0.0158
+        }
+      },
+      "softmax_mix|sample": {
+        "accuracy": {
+          "mean": 0.714,
+          "ci95": 0.0094
+        },
+        "wasserstein": {
+          "mean": 0.0411,
+          "ci95": 0.0024
+        }
+      },
+      "mlp_early_stop|best guess": {
+        "accuracy": {
+          "mean": 0.7915,
+          "ci95": 0.0068
+        },
+        "wasserstein": {
+          "mean": 0.1315,
+          "ci95": 0.0151
+        }
+      },
+      "mlp_early_stop|sample": {
+        "accuracy": {
+          "mean": 0.7144,
+          "ci95": 0.0108
+        },
+        "wasserstein": {
+          "mean": 0.0434,
+          "ci95": 0.0034
+        }
+      },
+      "mlp_overfit|best guess": {
+        "accuracy": {
+          "mean": 0.7751,
+          "ci95": 0.0048
+        },
+        "wasserstein": {
+          "mean": 0.0959,
+          "ci95": 0.0076
+        }
+      },
+      "mlp_overfit|sample": {
+        "accuracy": {
+          "mean": 0.7132,
+          "ci95": 0.0092
+        },
+        "wasserstein": {
+          "mean": 0.0434,
+          "ci95": 0.0039
+        }
+      },
+      "mlp_overfit_temp|best guess": {
+        "accuracy": {
+          "mean": 0.7814,
+          "ci95": 0.0048
+        },
+        "wasserstein": {
+          "mean": 0.1505,
+          "ci95": 0.0039
+        }
+      },
+      "mlp_overfit_temp|sample": {
+        "accuracy": {
+          "mean": 0.6807,
+          "ci95": 0.008
+        },
+        "wasserstein": {
+          "mean": 0.0596,
+          "ci95": 0.01
+        }
+      },
+      "ridge|best guess": {
+        "accuracy": {
+          "mean": 0.792,
+          "ci95": 0.0068
+        },
+        "wasserstein": {
+          "mean": 0.1471,
+          "ci95": 0.0117
+        }
+      }
+    },
+    "expected": {
+      "oracle|T=1.0": {
+        "accuracy": {
+          "mean": 0.7167,
+          "ci95": 0.004
+        },
+        "wasserstein": {
+          "mean": 0.0292,
+          "ci95": 0.0027
+        }
+      },
+      "oracle|T=0.25": {
+        "accuracy": {
+          "mean": 0.7667,
+          "ci95": 0.0052
+        },
+        "wasserstein": {
+          "mean": 0.0778,
+          "ci95": 0.0061
+        }
+      },
+      "oracle|T=0.5": {
+        "accuracy": {
+          "mean": 0.7465,
+          "ci95": 0.0046
+        },
+        "wasserstein": {
+          "mean": 0.0497,
+          "ci95": 0.0049
+        }
+      },
+      "oracle|T=0.75": {
+        "accuracy": {
+          "mean": 0.7299,
+          "ci95": 0.0043
+        },
+        "wasserstein": {
+          "mean": 0.0345,
+          "ci95": 0.0029
+        }
+      },
+      "oracle|T=1.5": {
+        "accuracy": {
+          "mean": 0.6977,
+          "ci95": 0.0033
+        },
+        "wasserstein": {
+          "mean": 0.0368,
+          "ci95": 0.0049
+        }
+      },
+      "cell_marginal|T=1.0": {
+        "accuracy": {
+          "mean": 0.6768,
+          "ci95": 0.0081
+        },
+        "wasserstein": {
+          "mean": 0.0354,
+          "ci95": 0.0043
+        }
+      },
+      "softmax_ce|T=1.0": {
+        "accuracy": {
+          "mean": 0.7142,
+          "ci95": 0.0079
+        },
+        "wasserstein": {
+          "mean": 0.0313,
+          "ci95": 0.0029
+        }
+      },
+      "softmax_ce|T=0.25": {
+        "accuracy": {
+          "mean": 0.7595,
+          "ci95": 0.0079
+        },
+        "wasserstein": {
+          "mean": 0.0842,
+          "ci95": 0.0118
+        }
+      },
+      "softmax_ce|T=0.5": {
+        "accuracy": {
+          "mean": 0.7413,
+          "ci95": 0.0081
+        },
+        "wasserstein": {
+          "mean": 0.0541,
+          "ci95": 0.0065
+        }
+      },
+      "softmax_ce|T=0.75": {
+        "accuracy": {
+          "mean": 0.7261,
+          "ci95": 0.0081
+        },
+        "wasserstein": {
+          "mean": 0.0378,
+          "ci95": 0.0035
+        }
+      },
+      "softmax_ce|T=1.5": {
+        "accuracy": {
+          "mean": 0.6969,
+          "ci95": 0.0072
+        },
+        "wasserstein": {
+          "mean": 0.0366,
+          "ci95": 0.0056
+        }
+      },
+      "softmax_hist|T=1.0": {
+        "accuracy": {
+          "mean": 0.6816,
+          "ci95": 0.0065
+        },
+        "wasserstein": {
+          "mean": 0.0336,
+          "ci95": 0.0036
+        }
+      },
+      "softmax_mix|T=1.0": {
+        "accuracy": {
+          "mean": 0.7137,
+          "ci95": 0.0078
+        },
+        "wasserstein": {
+          "mean": 0.0313,
+          "ci95": 0.0029
+        }
+      },
+      "mlp_early_stop|T=1.0": {
+        "accuracy": {
+          "mean": 0.7116,
+          "ci95": 0.0059
+        },
+        "wasserstein": {
+          "mean": 0.032,
+          "ci95": 0.0034
+        }
+      },
+      "mlp_early_stop|T=0.25": {
+        "accuracy": {
+          "mean": 0.7579,
+          "ci95": 0.007
+        },
+        "wasserstein": {
+          "mean": 0.0788,
+          "ci95": 0.0081
+        }
+      },
+      "mlp_early_stop|T=0.5": {
+        "accuracy": {
+          "mean": 0.7395,
+          "ci95": 0.0065
+        },
+        "wasserstein": {
+          "mean": 0.052,
+          "ci95": 0.0053
+        }
+      },
+      "mlp_early_stop|T=0.75": {
+        "accuracy": {
+          "mean": 0.724,
+          "ci95": 0.0062
+        },
+        "wasserstein": {
+          "mean": 0.037,
+          "ci95": 0.0041
+        }
+      },
+      "mlp_early_stop|T=1.5": {
+        "accuracy": {
+          "mean": 0.6938,
+          "ci95": 0.0051
+        },
+        "wasserstein": {
+          "mean": 0.0381,
+          "ci95": 0.0049
+        }
+      },
+      "mlp_overfit|T=1.0": {
+        "accuracy": {
+          "mean": 0.7154,
+          "ci95": 0.0064
+        },
+        "wasserstein": {
+          "mean": 0.033,
+          "ci95": 0.0022
+        }
+      },
+      "mlp_overfit_temp|T=1.0": {
+        "accuracy": {
+          "mean": 0.6826,
+          "ci95": 0.0044
+        },
+        "wasserstein": {
+          "mean": 0.0489,
+          "ci95": 0.0102
+        }
+      }
+    },
+    "test_cross_entropy": {
+      "oracle": {
+        "mean": 1.7455,
+        "ci95": 0.0178
+      },
+      "cell_marginal": {
+        "mean": 1.8679,
+        "ci95": 0.024
+      },
+      "softmax_ce": {
+        "mean": 1.7726,
+        "ci95": 0.0228
+      },
+      "softmax_hist": {
+        "mean": 1.9156,
+        "ci95": 0.0365
+      },
+      "softmax_mix": {
+        "mean": 1.7721,
+        "ci95": 0.0228
+      },
+      "mlp_early_stop": {
+        "mean": 1.7804,
+        "ci95": 0.0233
+      },
+      "mlp_overfit": {
+        "mean": 2.0036,
+        "ci95": 0.0188
+      },
+      "mlp_overfit_temp": {
+        "mean": 1.8398,
+        "ci95": 0.0166
+      }
+    },
+    "floor_resample": {
+      "mean": 0.041,
+      "ci95": 0.003
+    },
+    "harness_bootstrap_floor": {
+      "mean": 0.0309,
+      "ci95": 0.0002
+    },
+    "fitted_temperature": {
+      "mean": 2.5015,
+      "ci95": 0.1627
+    },
+    "mlp_early_stop_epoch": {
+      "mean": 140.0,
+      "ci95": 24.8333
+    }
+  },
+  "conditions": {
+    "realised": {
+      "oracle|best guess": {
+        "accuracy": {
+          "mean": 0.7968,
+          "ci95": 0.0072
+        },
+        "wasserstein": {
+          "mean": 0.121,
+          "ci95": 0.0107
+        }
+      },
+      "oracle|sample": {
+        "accuracy": {
+          "mean": 0.7161,
+          "ci95": 0.0075
+        },
+        "wasserstein": {
+          "mean": 0.0172,
+          "ci95": 0.0047
+        }
+      },
+      "cell_marginal|best guess": {
+        "accuracy": {
+          "mean": 0.7397,
+          "ci95": 0.0262
+        },
+        "wasserstein": {
+          "mean": 0.2603,
+          "ci95": 0.0262
+        }
+      },
+      "cell_marginal|sample": {
+        "accuracy": {
+          "mean": 0.6574,
+          "ci95": 0.0152
+        },
+        "wasserstein": {
+          "mean": 0.0773,
+          "ci95": 0.0468
+        }
+      },
+      "softmax_ce|best guess": {
+        "accuracy": {
+          "mean": 0.7819,
+          "ci95": 0.0162
+        },
+        "wasserstein": {
+          "mean": 0.1449,
+          "ci95": 0.0373
+        }
+      },
+      "softmax_ce|sample": {
+        "accuracy": {
+          "mean": 0.7052,
+          "ci95": 0.011
+        },
+        "wasserstein": {
+          "mean": 0.0514,
+          "ci95": 0.0234
+        }
+      },
+      "softmax_hist|best guess": {
+        "accuracy": {
+          "mean": 0.7526,
+          "ci95": 0.0233
+        },
+        "wasserstein": {
+          "mean": 0.2118,
+          "ci95": 0.0258
+        }
+      },
+      "softmax_hist|sample": {
+        "accuracy": {
+          "mean": 0.6697,
+          "ci95": 0.0146
+        },
+        "wasserstein": {
+          "mean": 0.0591,
+          "ci95": 0.0274
+        }
+      },
+      "softmax_mix|best guess": {
+        "accuracy": {
+          "mean": 0.7831,
+          "ci95": 0.0133
+        },
+        "wasserstein": {
+          "mean": 0.145,
+          "ci95": 0.0338
+        }
+      },
+      "softmax_mix|sample": {
+        "accuracy": {
+          "mean": 0.7081,
+          "ci95": 0.0094
+        },
+        "wasserstein": {
+          "mean": 0.0502,
+          "ci95": 0.0212
+        }
+      },
+      "mlp_early_stop|best guess": {
+        "accuracy": {
+          "mean": 0.7678,
+          "ci95": 0.0305
+        },
+        "wasserstein": {
+          "mean": 0.1667,
+          "ci95": 0.0411
+        }
+      },
+      "mlp_early_stop|sample": {
+        "accuracy": {
+          "mean": 0.6936,
+          "ci95": 0.022
+        },
+        "wasserstein": {
+          "mean": 0.0736,
+          "ci95": 0.0528
+        }
+      },
+      "mlp_overfit|best guess": {
+        "accuracy": {
+          "mean": 0.7358,
+          "ci95": 0.0161
+        },
+        "wasserstein": {
+          "mean": 0.1021,
+          "ci95": 0.0323
+        }
+      },
+      "mlp_overfit|sample": {
+        "accuracy": {
+          "mean": 0.6943,
+          "ci95": 0.0147
+        },
+        "wasserstein": {
+          "mean": 0.0776,
+          "ci95": 0.0333
+        }
+      },
+      "mlp_overfit_temp|best guess": {
+        "accuracy": {
+          "mean": 0.7622,
+          "ci95": 0.0111
+        },
+        "wasserstein": {
+          "mean": 0.1565,
+          "ci95": 0.0173
+        }
+      },
+      "mlp_overfit_temp|sample": {
+        "accuracy": {
+          "mean": 0.673,
+          "ci95": 0.0118
+        },
+        "wasserstein": {
+          "mean": 0.0672,
+          "ci95": 0.0223
+        }
+      },
+      "ridge|best guess": {
+        "accuracy": {
+          "mean": 0.7747,
+          "ci95": 0.0292
+        },
+        "wasserstein": {
+          "mean": 0.1656,
+          "ci95": 0.0362
+        }
+      }
+    },
+    "expected": {
+      "oracle|T=1.0": {
+        "accuracy": {
+          "mean": 0.7165,
+          "ci95": 0.008
+        },
+        "wasserstein": {
+          "mean": 0.0131,
+          "ci95": 0.0029
+        }
+      },
+      "oracle|T=0.25": {
+        "accuracy": {
+          "mean": 0.7676,
+          "ci95": 0.0071
+        },
+        "wasserstein": {
+          "mean": 0.0656,
+          "ci95": 0.0017
+        }
+      },
+      "oracle|T=0.5": {
+        "accuracy": {
+          "mean": 0.7464,
+          "ci95": 0.0086
+        },
+        "wasserstein": {
+          "mean": 0.0377,
+          "ci95": 0.0026
+        }
+      },
+      "oracle|T=0.75": {
+        "accuracy": {
+          "mean": 0.7296,
+          "ci95": 0.0087
+        },
+        "wasserstein": {
+          "mean": 0.0206,
+          "ci95": 0.0026
+        }
+      },
+      "oracle|T=1.5": {
+        "accuracy": {
+          "mean": 0.6979,
+          "ci95": 0.006
+        },
+        "wasserstein": {
+          "mean": 0.0242,
+          "ci95": 0.0068
+        }
+      },
+      "cell_marginal|T=1.0": {
+        "accuracy": {
+          "mean": 0.6624,
+          "ci95": 0.0148
+        },
+        "wasserstein": {
+          "mean": 0.0742,
+          "ci95": 0.0449
+        }
+      },
+      "softmax_ce|T=1.0": {
+        "accuracy": {
+          "mean": 0.7076,
+          "ci95": 0.0092
+        },
+        "wasserstein": {
+          "mean": 0.0479,
+          "ci95": 0.0255
+        }
+      },
+      "softmax_ce|T=0.25": {
+        "accuracy": {
+          "mean": 0.7482,
+          "ci95": 0.013
+        },
+        "wasserstein": {
+          "mean": 0.1098,
+          "ci95": 0.0317
+        }
+      },
+      "softmax_ce|T=0.5": {
+        "accuracy": {
+          "mean": 0.732,
+          "ci95": 0.0122
+        },
+        "wasserstein": {
+          "mean": 0.0774,
+          "ci95": 0.0275
+        }
+      },
+      "softmax_ce|T=0.75": {
+        "accuracy": {
+          "mean": 0.7183,
+          "ci95": 0.0107
+        },
+        "wasserstein": {
+          "mean": 0.0575,
+          "ci95": 0.0272
+        }
+      },
+      "softmax_ce|T=1.5": {
+        "accuracy": {
+          "mean": 0.6922,
+          "ci95": 0.0067
+        },
+        "wasserstein": {
+          "mean": 0.0486,
+          "ci95": 0.0209
+        }
+      },
+      "softmax_hist|T=1.0": {
+        "accuracy": {
+          "mean": 0.6726,
+          "ci95": 0.0137
+        },
+        "wasserstein": {
+          "mean": 0.0528,
+          "ci95": 0.0309
+        }
+      },
+      "softmax_mix|T=1.0": {
+        "accuracy": {
+          "mean": 0.7077,
+          "ci95": 0.0082
+        },
+        "wasserstein": {
+          "mean": 0.0467,
+          "ci95": 0.0222
+        }
+      },
+      "mlp_early_stop|T=1.0": {
+        "accuracy": {
+          "mean": 0.694,
+          "ci95": 0.0215
+        },
+        "wasserstein": {
+          "mean": 0.0702,
+          "ci95": 0.0512
+        }
+      },
+      "mlp_early_stop|T=0.25": {
+        "accuracy": {
+          "mean": 0.7294,
+          "ci95": 0.0435
+        },
+        "wasserstein": {
+          "mean": 0.129,
+          "ci95": 0.0731
+        }
+      },
+      "mlp_early_stop|T=0.5": {
+        "accuracy": {
+          "mean": 0.7152,
+          "ci95": 0.0334
+        },
+        "wasserstein": {
+          "mean": 0.0989,
+          "ci95": 0.0674
+        }
+      },
+      "mlp_early_stop|T=0.75": {
+        "accuracy": {
+          "mean": 0.7034,
+          "ci95": 0.0264
+        },
+        "wasserstein": {
+          "mean": 0.0806,
+          "ci95": 0.0596
+        }
+      },
+      "mlp_early_stop|T=1.5": {
+        "accuracy": {
+          "mean": 0.6807,
+          "ci95": 0.0153
+        },
+        "wasserstein": {
+          "mean": 0.0635,
+          "ci95": 0.0389
+        }
+      },
+      "mlp_overfit|T=1.0": {
+        "accuracy": {
+          "mean": 0.6969,
+          "ci95": 0.0143
+        },
+        "wasserstein": {
+          "mean": 0.0743,
+          "ci95": 0.0297
+        }
+      },
+      "mlp_overfit_temp|T=1.0": {
+        "accuracy": {
+          "mean": 0.671,
+          "ci95": 0.0113
+        },
+        "wasserstein": {
+          "mean": 0.0626,
+          "ci95": 0.0205
+        }
+      }
+    },
+    "test_cross_entropy": {
+      "oracle": {
+        "mean": 1.7499,
+        "ci95": 0.0435
+      },
+      "cell_marginal": {
+        "mean": 1.927,
+        "ci95": 0.0824
+      },
+      "softmax_ce": {
+        "mean": 1.8749,
+        "ci95": 0.1394
+      },
+      "softmax_hist": {
+        "mean": 1.9668,
+        "ci95": 0.1295
+      },
+      "softmax_mix": {
+        "mean": 1.8652,
+        "ci95": 0.1155
+      },
+      "mlp_early_stop": {
+        "mean": 1.8751,
+        "ci95": 0.1262
+      },
+      "mlp_overfit": {
+        "mean": 2.4845,
+        "ci95": 0.1913
+      },
+      "mlp_overfit_temp": {
+        "mean": 1.9219,
+        "ci95": 0.0395
+      }
+    },
+    "floor_resample": {
+      "mean": 0.0196,
+      "ci95": 0.0041
+    },
+    "harness_bootstrap_floor": {
+      "mean": 0.014,
+      "ci95": 0.0002
+    },
+    "fitted_temperature": {
+      "mean": 3.2358,
+      "ci95": 0.4488
+    },
+    "mlp_early_stop_epoch": {
+      "mean": 120.0,
+      "ci95": 34.0044
+    }
+  }
+}
