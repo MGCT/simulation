@@ -5,7 +5,7 @@ Paused at a working first exploratory release on 20 September 2026.
 ## Current state
 
 - **Explore** is the default mode: six residents, recurring daily activity, a shared food economy, commitments, private evidence, rumours and corrections, adjustable controls and scheduled ramps.
-- **Learn** retains the six guided lessons and its optional model adapter. Exploration currently uses seeded rules and makes no model calls.
+- **Learn** has seven guided lessons and its optional model adapter. Lesson 7 (added 28 December 2026) lets learners run project 01's bounded-confidence rule in the town. Exploration currently uses seeded rules and makes no model calls.
 - Checkpoints support equal-duration comparisons using matching rule policies. JSON export/import preserves the recorded history; the command-line experiment runner compares multiple seeds.
 - Mode switching pauses Explore and retains its in-memory state. Saves are explicit; use Save world or Export JSON before closing the browser.
 

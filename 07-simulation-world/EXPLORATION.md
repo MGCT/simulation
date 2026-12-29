@@ -1,6 +1,6 @@
 # Small World: Explore
 
-Explore is an ongoing simulation console in the same application as the six guided lessons. Open `#explore` for the exploratory world and `#learn` for the original learning app. Each mode has its own state and browser storage. The residents, neighbourhood artwork and map interactions are shared; the exploration engine has separate daily dynamics and a versioned save format.
+Explore is an ongoing simulation console in the same application as the seven guided lessons. Open `#explore` for the exploratory world and `#learn` for the original learning app. Each mode has its own state and browser storage. The residents, neighbourhood artwork and map interactions are shared; the exploration engine has separate daily dynamics and a versioned save format.
 
 ## Start
 

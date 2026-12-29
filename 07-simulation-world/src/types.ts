@@ -5,7 +5,7 @@ export interface Decision { turn: number; action: EventKind; text: string; memor
 export interface Agent { id: string; name: string; role: string; color: string; bio: string; location: LocationId; opinion: number; initialOpinion: number; energy: number; sociability: number; goal: string; activity: string; knowsDinner: boolean; attended: boolean; memories: Memory[]; relationships: Record<string, number>; plan: string[]; lastDecision: Decision | null; }
 export interface WorldEvent { id: string; turn: number; kind: EventKind; text: string; agentIds: string[]; location: LocationId | null; }
 export interface Config { sociability: number; susceptibility: number; confidenceBound: number; memoryDepth: number; reflection: boolean; encounterMode: 'local' | 'random'; recencyWeight: number; importanceWeight: number; relevanceWeight: number; }
-export interface Metrics { turn: number; informed: number; attended: number; conversations: number; reflections: number; dispersion: number; meanEnergy: number; }
+export interface Metrics { turn: number; informed: number; attended: number; conversations: number; reflections: number; dispersion: number; meanEnergy: number; /** Lesson 7 only: each resident's opinion, in canonical resident order. */ opinions?: number[]; }
 export interface World { version: 1; seed: number; rng: number; turn: number; lesson: number; config: Config; agents: Agent[]; events: WorldEvent[]; closedLocations: LocationId[]; metrics: Metrics[]; }
 export interface Location { id: LocationId; name: string; description: string; x: number; y: number; color: string; }
 export const LOCATIONS: Location[] = [

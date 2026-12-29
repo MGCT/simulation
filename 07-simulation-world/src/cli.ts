@@ -1,7 +1,7 @@
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import { readFile, writeFile } from 'node:fs/promises';
-import { createWorld, parseWorld, retrieveMemories, setLocationClosed, stepWorld, summarize, updateAgent, updateConfig } from './engine';
+import { createWorld, OPINION_LESSON, opinionCamps, parseWorld, retrieveMemories, setLocationClosed, stepWorld, summarize, updateAgent, updateConfig } from './engine';
 import { LOCATIONS, type Config, type LocationId, type World } from './types';
 import { LESSONS } from './lessons';
 import { sharesCheckpoint } from './experiments';
@@ -17,7 +17,10 @@ function display() {
   console.log(`Turn ${world.turn}   ${Math.floor(mins/60).toString().padStart(2,'0')}:${(mins%60).toString().padStart(2,'0')}   Seed ${world.seed}   Offline rule policy`);
   console.table(world.agents.map(a=>({resident:a.name,place:a.location,energy:Math.round(a.energy),opinion:Math.round(a.opinion*100),dinner:a.knowsDinner?'heard':'unknown',attended:a.attended})));
   console.log(`Conversations ${m.conversations}  |  Reflections ${m.reflections}  |  Dispersion ${m.dispersion.toFixed(3)}`);
+  if (world.lesson === OPINION_LESSON) console.log(`Opinion camps ${opinionCamps(world.agents.map(a=>a.opinion))}  |  Confidence bound ${world.config.confidenceBound}  |  Susceptibility ${world.config.susceptibility}  |  Encounters ${world.config.encounterMode}`);
 }
+/** Summary row for compare; the opinion lesson shows camps instead of the raw opinion trace. */
+function row(w: World) { const { opinions, ...m } = summarize(w); return opinions ? { ...m, camps: opinionCamps(opinions) } : m; }
 function showNew(previousTurn: number) { for (const e of world.events.filter(e=>e.turn>previousTurn&&!e.text.startsWith('Decision audit'))) console.log(`  [${e.turn}] ${e.text}`); }
 const HELP = `\nstep [n]                  Advance n turns (default 1, maximum 1000)
 inspect <name>             Show private state and latest decision
@@ -29,7 +32,7 @@ checkpoint / restore      Save or return to an in-memory checkpoint
 compare                   Run an unchanged baseline for the same turn count
 save <path.json>          Export a validated portable world
 load <path.json>          Load a world and continue it
-lesson <1..6>             Start a lesson with this seed
+lesson <1..7>             Start a lesson with this seed
 guide                     Read the current learning experiment
 reset [seed]              Restart the current lesson
 status / help / quit\n`;
@@ -45,12 +48,12 @@ async function command(line: string): Promise<boolean> {
     case 'close':case 'open': {if(!LOCATIONS.some(l=>l.id===parts[0]))throw new Error('Places: '+LOCATIONS.map(l=>l.id).join(', '));world=setLocationClosed(world,parts[0] as LocationId,verb==='close');console.log(world.events.at(-1)?.text);break;}
     case 'checkpoint': checkpoint=structuredClone(world);console.log(`Checkpoint at turn ${world.turn}.`);break;
     case 'restore':if(!checkpoint)throw new Error('Create a checkpoint first.');world=structuredClone(checkpoint);display();break;
-    case 'compare':if(!sharesCheckpoint(checkpoint,world))throw new Error('Create a checkpoint, change one control, and advance.');console.table({baseline:summarize(stepWorld(checkpoint,world.turn-checkpoint.turn)),branch:summarize(world)});break;
+    case 'compare':if(!sharesCheckpoint(checkpoint,world))throw new Error('Create a checkpoint, change one control, and advance.');console.table({baseline:row(stepWorld(checkpoint,world.turn-checkpoint.turn)),branch:row(world)});break;
     case 'save':if(!value)throw new Error('Supply a file path.');await writeFile(value,JSON.stringify(parseWorld(world),null,2),{encoding:'utf8',flag:'wx'});console.log(`Saved ${value}. Existing files are not overwritten.`);break;
     case 'load':world=parseWorld(JSON.parse(await readFile(value,'utf8')));checkpoint=null;display();break;
     case 'lesson':world=createWorld(world.seed,Number(parts[0]));checkpoint=null;display();break;
     case 'reset':world=createWorld(parts[0]?Number(parts[0]):world.seed,world.lesson);checkpoint=null;display();break;
-    case 'guide':{const l=LESSONS[world.lesson-1];console.log(`\n${l.question}\n\n${l.concept}\n\n${l.task}\n${l.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nReflect: ${l.check}\n`);break;}
+    case 'guide':{const l=LESSONS[world.lesson-1];console.log(`\n${l.question}\n\n${l.concept}\n\n${l.task}\n${l.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nReflect: ${l.check}\n`);if(l.limits)console.log(`Take-away: ${l.learn}\n\nWhat this town does not show: ${l.limits}\n\n${l.sourceLabel ?? 'Source'}: ${l.source}\n`);break;}
     case 'status':display();break;
     case 'help':console.log(HELP);break;
     case 'quit':case 'exit':return false;

@@ -32,6 +32,8 @@ import {
 } from 'lucide-react';
 import {
   createWorld,
+  OPINION_LESSON,
+  opinionCamps,
   parseWorld,
   retrieveMemories,
   setLocationClosed,
@@ -40,7 +42,7 @@ import {
   updateAgent,
   updateConfig,
 } from './engine';
-import { LOCATIONS, type Config, type LocationId, type World, type WorldEvent } from './types';
+import { LOCATIONS, type Agent, type Config, type LocationId, type Metrics, type World, type WorldEvent } from './types';
 import { LESSONS } from './lessons';
 import { clockTime, exportJson, readLocal, restoreWorld, SAVE_KEY, writeLocal } from './storage';
 import { IsometricWorld } from './components/IsometricWorld';
@@ -84,6 +86,80 @@ function Trend({ values, color = '#b7d998' }: { values: number[]; color?: string
   );
 }
 
+/** Lesson 7 readout: each resident's opinion over the retained turns, and the camp count now. */
+function OpinionCamps({
+  agents,
+  history,
+  bound,
+}: {
+  agents: Agent[];
+  history: Metrics[];
+  bound: number;
+}) {
+  const samples = history.filter(m => m.opinions);
+  const camps = opinionCamps(agents.map(a => a.opinion));
+  const first = samples[0]?.turn ?? 0,
+    last = samples.at(-1)?.turn ?? 0;
+  const x = (turn: number) => ((turn - first) / Math.max(1, last - first)) * 300;
+  const y = (opinion: number) => 2 + (1 - opinion) * 96;
+  const label = `${camps} ${camps === 1 ? 'camp' : 'camps'}`;
+  return (
+    <section className="opinion-camps" aria-label="Opinion camps">
+      <div className="section-bar">
+        <h2>
+          <Users size={16} /> Opinion camps
+        </h2>
+        <span className="camp-count" data-testid="camp-count">
+          <strong>{label}</strong> · bound {bound.toFixed(2)}
+        </span>
+      </div>
+      <div className="camp-plot">
+        <span className="camp-axis" aria-hidden="true">
+          <span>100%</span>
+          <span>50%</span>
+          <span>0%</span>
+        </span>
+        <svg
+          className="camp-chart"
+          viewBox="0 0 300 100"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`Each resident's support for community dinners from turn ${first} to ${last}. ${label} now.`}
+        >
+          {[0, 0.5, 1].map(v => (
+            <path
+              key={v}
+              d={`M0 ${y(v)}H300`}
+              stroke="#2f3a3d"
+              strokeDasharray={v === 0.5 ? '3 5' : undefined}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          {agents.map((a, i) => (
+            <polyline
+              key={a.id}
+              points={samples.map(m => `${x(m.turn)},${y(m.opinions![i])}`).join(' ')}
+              stroke={a.color}
+              fill="none"
+              strokeWidth="2"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        <span className="camp-turns" aria-hidden="true">
+          <span>Turn {first}</span>
+          <span>Turn {last}</span>
+        </span>
+      </div>
+      <p className="camp-note">
+        One line per resident: support for community dinners. Lines that join share a view. A camp is a
+        group whose views sit within 2 points of each other, the rule project 01 uses.
+      </p>
+    </section>
+  );
+}
+
 export default function App() {
   const [world, setWorld] = useState<World>(restoreWorld);
   const [playing, setPlaying] = useState(false);
@@ -105,7 +181,9 @@ export default function App() {
   const [completed, setCompleted] = useState<number[]>(() => {
     const stored = readLocal<unknown>('small-world-completed', []);
     return Array.isArray(stored)
-      ? stored.filter((n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 6)
+      ? stored.filter(
+          (n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= LESSONS.length,
+        )
       : [];
   });
   const [notes, setNotes] = useState<Record<string, string>>(() => readLocal('small-world-notes', {}));
@@ -397,10 +475,12 @@ export default function App() {
           <p>Learn by changing the world.</p>
         </div>
         <div className="course-progress">
-          <span>{completed.length} of 6 explored</span>
-          <span>{Math.round((completed.length / 6) * 100)}%</span>
+          <span>
+            {completed.length} of {LESSONS.length} explored
+          </span>
+          <span>{Math.round((completed.length / LESSONS.length) * 100)}%</span>
           <div>
-            <i style={{ width: `${(completed.length / 6) * 100}%` }} />
+            <i style={{ width: `${(completed.length / LESSONS.length) * 100}%` }} />
           </div>
         </div>
         <nav className="lesson-nav" aria-label="Lessons">
@@ -561,6 +641,9 @@ export default function App() {
             <ArrowRight size={18} />
           </button>
         </section>
+        {world.lesson === OPINION_LESSON && (
+          <OpinionCamps agents={world.agents} history={world.metrics} bound={world.config.confidenceBound} />
+        )}
         <section className="journal-card">
           <div className="section-bar">
             <h2>
@@ -1031,6 +1114,12 @@ export default function App() {
                   <span className="eyebrow">WHAT TO TAKE AWAY</span>
                   <p>{lesson.learn}</p>
                 </div>
+                {lesson.limits && (
+                  <div className="learn-box limits-box">
+                    <span className="eyebrow">WHAT THIS TOWN DOES NOT SHOW</span>
+                    <p>{lesson.limits}</p>
+                  </div>
+                )}
                 <label className="notebook-label">
                   Think it through<span>{lesson.check}</span>
                   <textarea
@@ -1045,7 +1134,7 @@ export default function App() {
                 </label>
                 <div className="modal-actions">
                   <a href={lesson.source} target="_blank" rel="noreferrer">
-                    Read the paper <ArrowRight size={14} />
+                    {lesson.sourceLabel ?? 'Read the paper'} <ArrowRight size={14} />
                   </a>
                   <button
                     className="primary-button"
@@ -1131,6 +1220,13 @@ export default function App() {
                                 </strong>
                               </div>
                             ))}
+                            {world.lesson === OPINION_LESSON && (
+                              <div>
+                                <span>Opinion camps</span>
+                                <strong>{opinionCamps(baseline.agents.map(a => a.opinion))}</strong>
+                                <strong>{opinionCamps(world.agents.map(a => a.opinion))}</strong>
+                              </div>
+                            )}
                           </div>
                           <h3 className="small-heading">Your interventions since the checkpoint</h3>
                           <ul className="interventions">

@@ -665,6 +665,56 @@ input[type='checkbox'] {
   color: #d7cf9a;
   padding: 5px;
 }
+.opinion-camps {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #172022;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.camp-count {
+  font-size: 11px;
+  color: #a3b5aa;
+  white-space: nowrap;
+}
+.camp-count strong {
+  color: var(--lime);
+  font-weight: 600;
+}
+.camp-plot {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: 110px auto;
+  column-gap: 8px;
+  padding: 14px 16px 4px;
+}
+.camp-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 10px;
+  color: #97aba1;
+  font-variant-numeric: tabular-nums;
+}
+.camp-chart {
+  width: 100%;
+  height: 110px;
+}
+.camp-turns {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #97aba1;
+  padding-top: 4px;
+}
+.camp-note {
+  font-size: 11px;
+  color: #97aba1;
+  line-height: 1.55;
+  padding: 6px 16px 13px;
+}
 .journal-card {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -1516,6 +1566,12 @@ input[type='checkbox'] {
 .learn-box .eyebrow {
   font-size: 9px;
   color: #a8bf94;
+}
+.limits-box {
+  border-left-color: #d7cc8c;
+}
+.limits-box .eyebrow {
+  color: #c9bf84;
 }
 .learn-box p {
   font-size: 13px;
