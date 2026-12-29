@@ -439,7 +439,7 @@ export default function App() {
         </a>
         <div className="top-links">
           <span className="local-status">
-            <i /> {savedLocally ? 'World saved locally' : 'Storage full ? export your world'}
+            <i /> {savedLocally ? 'World saved locally' : 'Storage full — export your world'}
           </span>
           <button
             className="icon-button"
@@ -1241,7 +1241,7 @@ export default function App() {
                               ))}
                           </ul>
                           <p className="fine-print">
-                            Both charts use the same 0?0.5 scale. Dispersion is the standard deviation of
+                            Both charts use the same 0–0.5 scale. Dispersion is the standard deviation of
                             opinions. Lower means more agreement, not necessarily better behaviour. One seed
                             is an example, not a general finding.
                           </p>

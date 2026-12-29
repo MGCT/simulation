@@ -535,7 +535,7 @@ export default function ExplorationApp({ active = true }: { active?: boolean } =
               <li>Create a checkpoint, open the Conditions panel and lower the food production dial.</li>
               <li>Press +24 hours again, then Compare branches to see your change against an unchanged baseline.</li>
             </ol>
-            <p className="explore-intro-note">Prefer a guided route? The Learn tab has six short lessons.</p>
+            <p className="explore-intro-note">Prefer a guided route? The Learn tab has seven short lessons.</p>
           </div>
           <button type="button" className="explore-intro-dismiss" onClick={dismissIntro}>
             Got it
