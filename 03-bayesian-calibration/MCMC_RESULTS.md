@@ -23,7 +23,10 @@ different platform (another maths library) the same seeds give different,
 equally valid chains, because a Hamiltonian trajectory amplifies last-digit
 round-off; the headline numbers then agree within Monte Carlo error, and
 `tools/compare_results.py` checks this file with that looser tolerance
-(0.02, or 5% of the value) and skips per-chain diagnostics.
+(0.02, or 5% of the value) and skips per-chain diagnostics. The one runaway
+empirical Bayes estimate described under rare contexts below is compared
+within 25%: it has no finite optimum, so it stops wherever the optimiser
+does (a worst error of 9.3 on one machine was 8.8 on another).
 
 ## Terms used below
 
