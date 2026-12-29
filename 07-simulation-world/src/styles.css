@@ -15,6 +15,8 @@
   --lime: #c2dd9b;
   --cream: #edf0e5;
   --accent: #abc991;
+  /* room left at the end of the page for a notice, so the last content can scroll clear of it */
+  --notice-room: 72px;
 }
 * {
   box-sizing: border-box;
@@ -365,7 +367,7 @@ input[type='checkbox'] {
   gap: 5px;
 }
 .main-workspace {
-  padding: 28px 27px 13px;
+  padding: 28px 27px calc(13px + var(--notice-room));
   min-width: 0;
 }
 .world-heading {
@@ -1492,6 +1494,12 @@ input[type='checkbox'] {
   max-width: 90vw;
   animation: rise 0.2s ease-out;
 }
+/* With a dialog open the notice sits below it, and the dialog shrinks to make room. */
+.modal-backdrop > .toast {
+  position: static;
+  transform: none;
+  flex: none;
+}
 .toast > button {
   margin-left: 12px;
   display: flex;
@@ -1503,8 +1511,10 @@ input[type='checkbox'] {
   background: #071211ba;
   backdrop-filter: blur(6px);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 12px;
   padding: 25px;
   z-index: 40;
 }
@@ -1516,6 +1526,7 @@ input[type='checkbox'] {
   width: 620px;
   max-width: 100%;
   max-height: 90vh;
+  min-height: 0;
   overflow: auto;
   position: relative;
   padding: 37px 39px;
@@ -1836,7 +1847,7 @@ input[type='checkbox'] {
     grid-template-columns: 255px minmax(600px, 1fr) 335px;
   }
   .main-workspace {
-    padding: 32px 34px 16px;
+    padding: 32px 34px calc(16px + var(--notice-room));
   }
   .world-heading h1 {
     font-size: 28px;
@@ -1876,7 +1887,7 @@ input[type='checkbox'] {
     grid-template-columns: 195px minmax(425px, 1fr) 260px;
   }
   .main-workspace {
-    padding: 24px 18px 12px;
+    padding: 24px 18px calc(12px + var(--notice-room));
   }
   .topbar {
     padding: 0 20px;
@@ -1988,7 +1999,7 @@ input[type='checkbox'] {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 25px;
-    padding: 25px;
+    padding: 25px 25px calc(25px + var(--notice-room));
   }
   .inspector-heading {
     grid-column: 1/-1;
@@ -2299,7 +2310,7 @@ input[type='checkbox'] {
     display: flex;
     flex-direction: column;
     border-left: 0;
-    padding: 23px 22px 28px;
+    padding: 23px 22px calc(28px + var(--notice-room));
   }
   .inspector-heading {
     margin-bottom: 18px;

@@ -72,3 +72,24 @@ describe('lesson list', () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 });
+
+describe('notices', () => {
+  it('sit below an open dialog instead of over it, and stay announced', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /How far we listen/ }));
+    const floating = screen.getByRole('status');
+    expect(floating.textContent).toContain('Lesson 7');
+    expect(floating.closest('.modal-backdrop')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Lesson guide/ }));
+    const dialog = screen.getByRole('dialog');
+    const notice = screen.getByRole('status');
+    expect(notice.textContent).toContain('Lesson 7');
+    expect(dialog.contains(notice)).toBe(false);
+    expect(dialog.nextElementSibling).toBe(notice);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+});

@@ -434,6 +434,16 @@ export default function App() {
     }
   }
   const disabled = busy;
+  // Notices float above the page; with a dialog open they sit below it instead, so they never cover it.
+  const notice = toast ? (
+    <div className="toast" role="status">
+      <Check size={16} />
+      {toast}
+      <button aria-label="Dismiss notification" onClick={() => setToast('')}>
+        <X size={14} />
+      </button>
+    </div>
+  ) : null;
 
   return (
     <div className="app-shell">
@@ -1080,15 +1090,7 @@ export default function App() {
         </div>
       </aside>
 
-      {toast && (
-        <div className="toast" role="status">
-          <Check size={16} />
-          {toast}
-          <button aria-label="Dismiss notification" onClick={() => setToast('')}>
-            <X size={14} />
-          </button>
-        </div>
-      )}
+      {!panel && notice}
       {panel && (
         <div
           className="modal-backdrop"
@@ -1478,6 +1480,7 @@ export default function App() {
               </>
             )}
           </section>
+          {notice}
         </div>
       )}
     </div>
