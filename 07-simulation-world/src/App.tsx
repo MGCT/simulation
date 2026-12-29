@@ -199,6 +199,7 @@ export default function App() {
   const [baseline, setBaseline] = useState<World | null>(null);
   const [compareBusy, setCompareBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const lessonNavRef = useRef<HTMLElement>(null);
   const advanceRef = useRef<() => void>(() => {});
   const worldRef = useRef(world);
   const busyRef = useRef(false);
@@ -254,6 +255,16 @@ export default function App() {
       previouslyFocused?.focus();
     };
   }, [panel]);
+  useEffect(() => {
+    // Keep the current lesson in view inside the scrolling lesson list, without moving the page.
+    const nav = lessonNavRef.current;
+    const active = nav?.querySelector<HTMLElement>('.lesson-link.active');
+    if (!nav || !active) return;
+    const fit = (start: number, size: number, scrolled: number, view: number) =>
+      start < scrolled ? start : start + size > scrolled + view ? start + size - view : scrolled;
+    nav.scrollTop = fit(active.offsetTop, active.offsetHeight, nav.scrollTop, nav.clientHeight);
+    nav.scrollLeft = fit(active.offsetLeft, active.offsetWidth, nav.scrollLeft, nav.clientWidth);
+  }, [lesson.id]);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(''), 4500);
@@ -423,6 +434,16 @@ export default function App() {
     }
   }
   const disabled = busy;
+  // Notices float above the page; with a dialog open they sit below it instead, so they never cover it.
+  const notice = toast ? (
+    <div className="toast" role="status">
+      <Check size={16} />
+      {toast}
+      <button aria-label="Dismiss notification" onClick={() => setToast('')}>
+        <X size={14} />
+      </button>
+    </div>
+  ) : null;
 
   return (
     <div className="app-shell">
@@ -439,7 +460,7 @@ export default function App() {
         </a>
         <div className="top-links">
           <span className="local-status">
-            <i /> {savedLocally ? 'World saved locally' : 'Storage full ? export your world'}
+            <i /> {savedLocally ? 'World saved locally' : 'Storage full — export your world'}
           </span>
           <button
             className="icon-button"
@@ -465,55 +486,58 @@ export default function App() {
       </header>
 
       <aside className="lesson-sidebar">
-        <div className="course-heading">
-          <span className="eyebrow">YOUR FIELD GUIDE</span>
-          <strong className="course-title">
-            Little town.
-            <br />
-            Big questions.
-          </strong>
-          <p>Learn by changing the world.</p>
-        </div>
-        <div className="course-progress">
-          <span>
-            {completed.length} of {LESSONS.length} explored
-          </span>
-          <span>{Math.round((completed.length / LESSONS.length) * 100)}%</span>
-          <div>
-            <i style={{ width: `${(completed.length / LESSONS.length) * 100}%` }} />
+        <div className="sidebar-panel">
+          <div className="course-heading">
+            <span className="eyebrow">YOUR FIELD GUIDE</span>
+            <strong className="course-title">
+              Little town.
+              <br />
+              Big questions.
+            </strong>
+            <p>Learn by changing the world.</p>
           </div>
-        </div>
-        <nav className="lesson-nav" aria-label="Lessons">
-          {LESSONS.map(l => (
-            <button
-              key={l.id}
-              disabled={disabled}
-              className={`lesson-link ${l.id === lesson.id ? 'active' : ''}`}
-              onClick={() => startLesson(l.id)}
-            >
-              <span className={`lesson-number ${completed.includes(l.id) ? 'done' : ''}`}>
-                {completed.includes(l.id) ? <Check size={15} /> : `0${l.id}`}
-              </span>
-              <span>
-                <strong>{l.title}</strong>
-                <small>{l.short}</small>
-              </span>
-              {l.id === lesson.id && <ChevronRight size={14} />}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <span className="tiny-town">
-            <Sprout size={24} />
-          </span>
-          <strong>A world you can understand.</strong>
-          <p>
-            Six residents. Shared places.
-            <br />A new story every run.
-          </p>
-          <a href="https://arxiv.org/html/2304.03442v2" target="_blank" rel="noreferrer">
-            Inspired by Generative Agents <ArrowRight size={13} />
-          </a>
+          <div className="course-progress">
+            <span>
+              {completed.length} of {LESSONS.length} explored
+            </span>
+            <span>{Math.round((completed.length / LESSONS.length) * 100)}%</span>
+            <div>
+              <i style={{ width: `${(completed.length / LESSONS.length) * 100}%` }} />
+            </div>
+          </div>
+          <nav className="lesson-nav" aria-label="Lessons" ref={lessonNavRef}>
+            {LESSONS.map(l => (
+              <button
+                key={l.id}
+                disabled={disabled}
+                className={`lesson-link ${l.id === lesson.id ? 'active' : ''}`}
+                aria-current={l.id === lesson.id ? 'page' : undefined}
+                onClick={() => startLesson(l.id)}
+              >
+                <span className={`lesson-number ${completed.includes(l.id) ? 'done' : ''}`}>
+                  {completed.includes(l.id) ? <Check size={15} /> : `0${l.id}`}
+                </span>
+                <span>
+                  <strong>{l.title}</strong>
+                  <small>{l.short}</small>
+                </span>
+                {l.id === lesson.id && <ChevronRight size={14} />}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <span className="tiny-town">
+              <Sprout size={24} />
+            </span>
+            <strong>A world you can understand.</strong>
+            <p>
+              Six residents. Shared places.
+              <br />A new story every run.
+            </p>
+            <a href="https://arxiv.org/html/2304.03442v2" target="_blank" rel="noreferrer">
+              Inspired by Generative Agents <ArrowRight size={13} />
+            </a>
+          </div>
         </div>
       </aside>
 
@@ -1066,15 +1090,7 @@ export default function App() {
         </div>
       </aside>
 
-      {toast && (
-        <div className="toast" role="status">
-          <Check size={16} />
-          {toast}
-          <button aria-label="Dismiss notification" onClick={() => setToast('')}>
-            <X size={14} />
-          </button>
-        </div>
-      )}
+      {!panel && notice}
       {panel && (
         <div
           className="modal-backdrop"
@@ -1241,7 +1257,7 @@ export default function App() {
                               ))}
                           </ul>
                           <p className="fine-print">
-                            Both charts use the same 0?0.5 scale. Dispersion is the standard deviation of
+                            Both charts use the same 0–0.5 scale. Dispersion is the standard deviation of
                             opinions. Lower means more agreement, not necessarily better behaviour. One seed
                             is an example, not a general finding.
                           </p>
@@ -1464,6 +1480,7 @@ export default function App() {
               </>
             )}
           </section>
+          {notice}
         </div>
       )}
     </div>

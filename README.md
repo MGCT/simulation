@@ -22,7 +22,7 @@ place.
 | [04 Persona fidelity](04-persona-fidelity-eval/) | Metrics for how synthetic survey respondents differ from real ones, and non-LLM baseline generators | Harness and baseline ladder built on simulated populations; GSS data and LLM runs not included | Marginal metrics miss structure collapse; sign agreement and the structure slope miss an exaggerating stereotype generator that the gradient size ratio (2.60) catches ([results](04-persona-fidelity-eval/RESULTS.md), [baselines](04-persona-fidelity-eval/BASELINES.md)) |
 | [05 Interview twin](05-interview-twin/) | Interview-conditioned digital twins scored against test-retest consistency | Not built (needs consenting participants and a two-week retest gap) | — |
 | [06 Behaviour fine-tune](06-behavior-finetune/) | Distributional evaluation for behaviour-prediction models, with small CPU-trained stand-in models | Harness and small NumPy models trained on simulated data; no language model fine-tuned | Best guesses are accurate but distributionally wrong (W1 0.133); one sample per person reaches the floor (0.043) at lower accuracy, as the true probabilities do ([results](06-behavior-finetune/RESULTS.md)) |
-| [07 Small World](07-simulation-world/) | Browser-based isometric town: an open exploratory world and seven guided lessons (the seventh lets learners run project 01's bounded-confidence rule in the town), with an optional local model-policy server | Playable; 68 engine and 32 UI tests | Teaching tool rather than an experiment; see its [validation notes](07-simulation-world/VALIDATION.md) |
+| [07 Small World](07-simulation-world/) | Browser-based isometric town: an open exploratory world and seven guided lessons (the seventh lets learners run project 01's bounded-confidence rule in the town), with an optional local model-policy server | Playable; 68 engine and 37 UI tests | Teaching tool rather than an experiment; see its [validation notes](07-simulation-world/VALIDATION.md) |
 
 ## Run everything
 
@@ -48,7 +48,7 @@ World.
 | 04 baselines | `uv run --locked --project 04-persona-fidelity-eval python 04-persona-fidelity-eval/validate_baselines.py` | Simulated population design and closed forms for the generators (11 checks) |
 | 06 harness | `uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/eval_harness.py` | Reproduces the accuracy-versus-distribution trade-off |
 | 06 training | `uv run --locked --project 06-behavior-finetune python 06-behavior-finetune/validate_training.py` | Scoring matches the harness; gradients, temperature scaling and objectives recover known answers (11 checks) |
-| 07 Small World | `cd 07-simulation-world && npm ci && npm run check` | Production build, 68 Node tests and 32 UI tests |
+| 07 Small World | `cd 07-simulation-world && npm ci && npm run check` | Production build, 68 Node tests and 37 UI tests |
 
 CI runs the same commands on every pull request.
 
