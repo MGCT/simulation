@@ -1,16 +1,16 @@
 # Project 3 — Calibrated Individual Prediction (Hierarchical Bayes)
 
-status: 🔴 not started
+status: 🟢 offline version built on a simulated panel (see README.md and RESULTS.md); the full Bayesian (MCMC) and real-data phases below are not built
 created: 2026-07-16
-depends on: a private longitudinal diary panel (not included in this repository)
+depends on: nothing for the offline version; a public repeated-ratings dataset for the real-data phases
 pairs with: Project 1 (this is the "real humans" side of the same question)
 
 ---
 
 ## The one-sentence goal
 
-Build a model that predicts an individual respondent's 5-point positivity rating —
-including in contexts they haven't rated — and reports uncertainty that is
+Build a model that predicts an individual respondent's 5-point rating —
+including for items or contexts they haven't rated — and reports uncertainty that is
 **calibrated** (a stated 90% interval contains the truth ~90% of the time),
 then verify that claim honestly on held-out data.
 
@@ -33,7 +33,7 @@ is doing under the hood.
 
 ### A1. Partial pooling — the central idea
 
-You want a per-respondent quantity (their "positivity tendency") from only a
+You want a per-respondent quantity (their "rating tendency") from only a
 handful of observations per respondent. Three estimators:
 
 - **Complete pooling:** ignore who said what; everyone gets the grand mean.
@@ -55,24 +55,24 @@ individual-level prediction from sparse per-individual data.
 **Canonical teaching case:** Gelman & Hill's radon example — ~900 houses across
 85 Minnesota counties, some counties with 1–2 houses. Partial pooling of county
 intercepts gives sensible estimates even where data is nearly absent. Direct
-analogy: county → respondent, house measurement → diary entry, county-level
+analogy: county → respondent, house measurement → one rating, county-level
 uranium predictor → demographics.
 
 ### A2. Crossed effects — how "predict an unanswered question" works
 
-The target data is a longitudinal diary panel: each respondent files repeated
-reports of experiences with brands, each tagged with the brand, the context of
-the encounter and a 5-point positivity rating. That gives structure on both
-axes: the respondent AND the context (brand, encounter type). Some brands or
-contexts elicit systematically higher positivity regardless of who's rating. So the model is a **crossed
-random effects** model:
+The target data is a repeated-ratings panel: each respondent gives several
+5-point ratings, each tagged with what was rated (an item) and the setting
+(a context). That gives structure on both axes: the respondent AND the
+item/context. Some items or contexts draw systematically higher ratings
+regardless of who's rating. So the model is a **crossed random effects**
+model:
 
 ```
-latent positivity η = α_respondent + β_brand + γ_context + (demographics × coefficients)
+latent rating η = α_respondent + β_item + γ_context + (demographics × coefficients)
 ```
 
-Predicting person *i* on a brand/context combination they've never rated is
-then just `α_i + β_brand + γ_context`, with uncertainty propagated from all
+Predicting person *i* on an item/context combination they've never rated is
+then just `α_i + β_item + γ_context`, with uncertainty propagated from all
 the posteriors. This is the same shape as recommender-system matrix
 factorisation (user effect + item effect) — naming that connection demystifies
 "predicting unanswered questions" entirely.
@@ -88,7 +88,7 @@ models: What could possibly go wrong?") documents real sign-flipping errors
 from the metric shortcut.
 
 The fix is the **cumulative (ordered logit) model**: posit a latent continuous
-positivity `η` and K−1 ordered cutpoints `c_1 < … < c_4` that slice it into the
+rating `η` and K−1 ordered cutpoints `c_1 < … < c_4` that slice it into the
 5 categories:
 
 ```
@@ -110,7 +110,7 @@ From Gelman et al. 2020 ("Bayesian Workflow", arXiv:2011.01808), the minimum loo
    Especially important for cutpoint priors.
 2. **Fit, then check computation** — see diagnostics checklist in Part C.
 3. **Posterior predictive check** — simulate replicated datasets from the
-   fitted model; compare rating distributions per brand, per context, per
+   fitted model; compare rating distributions per item, per context, per
    respondent-activity-level against observed. `arviz.plot_ppc` is one line.
 4. **Model comparison via PSIS-LOO-CV** (Vehtari, Gelman & Gabry 2017) —
    approximate leave-one-out predictive performance from a single MCMC fit;
@@ -176,7 +176,7 @@ model's cell predictions by known population cell frequencies (census) to get
 population estimates. This is how YouGov produced constituency-level UK
 election estimates from a national sample, and how the famous Xbox-panel study
 (Wang, Rothschild, Goel & Gelman) recovered accurate 2012 US election
-forecasts from a wildly unrepresentative sample. For a diary panel, the same
+forecasts from a wildly unrepresentative sample. For a ratings panel, the same
 fitted model that predicts individuals can, with a poststratification table,
 answer "what would the whole target population say?" — one model, two
 products.
@@ -185,18 +185,19 @@ products.
 
 ## Part B — The build, in phases
 
-### Phase 0 — Data extraction (half a day)
-- Build a local, untracked extract with one row per diary report: a
-  respondent identifier, brand, encounter context and rating, plus respondent
-  demographics (e.g. age band, gender, region) where available.
-- Map the rating labels ("Very Negative" … "Very Positive") to ordered 1–5.
+### Phase 0 — Data (half a day)
+- Offline version (built): a simulated crossed panel with known parameters,
+  `pooling.simulate_panel`, so every estimate can be checked against truth.
+- Real-data extension: a public repeated-ratings dataset with 1–5 ratings and
+  some respondent demographics (for example MovieLens 100K: user × film
+  ratings plus age, gender and occupation). Check its licence first.
 - EDA: rows per respondent (the sparsity histogram is the motivation slide for
-  partial pooling), ratings per brand/context, overall category balance.
+  partial pooling), ratings per item/context, overall category balance.
 - **Holdout design (do this now, not later):** two splits —
   (a) *random rows* held out (tests interpolation), and
   (b) *last-k rows per respondent* held out (tests the realistic "predict this
   person's next response" task). Plus a small set of *entirely held-out
-  respondents* (tests cold-start: model falls back to demographics + brand).
+  respondents* (tests cold-start: model falls back to demographics + item).
 
 ### Phase 1 — Learn partial pooling on the canonical example (1–2 sessions)
 - Work through the PyMC radon notebook ("A Primer on Bayesian Methods for
@@ -205,19 +206,19 @@ products.
 - Deliverable: a short note in your own words on shrinkage and the
   non-centered parameterisation (see gotchas).
 
-### Phase 2 — First diary-data model, deliberately wrong (1 session)
+### Phase 2 — First real-data model, deliberately wrong (1 session)
 - Bambi one-liner, Normal likelihood (knowingly wrong — this is the baseline):
   ```python
-  bmb.Model("rating ~ 1 + (1|respondent) + (1|brand) + (1|context)", df)
+  bmb.Model("rating ~ 1 + (1|respondent) + (1|item) + (1|context)", df)
   ```
 - Look at what it does at the floor/ceiling. Document the failure — this is
-  the Liddell & Kruschke lesson made concrete on your own data.
+  the Liddell & Kruschke lesson made concrete on real data.
 
 ### Phase 3 — The real model: hierarchical ordinal (2–3 sessions)
 - Swap to `family="cumulative"` in Bambi; same formula.
 - Prior predictive check → fit → diagnostics → posterior predictive check.
 - Add demographics as population-level effects if extracted.
-- Compare models with `arviz.compare` (LOO): respondent-only vs + brand vs
+- Compare models with `arviz.compare` (LOO): respondent-only vs + item vs
   + context vs + demographics. Which structure actually earns its keep?
 
 ### Phase 4 — Calibration evaluation (2 sessions) ← the heart of the project
@@ -232,7 +233,7 @@ products.
 
 ### Phase 5 — Extensions (pick any, each ~1 session)
 - **BALD question-selection:** for a sparse respondent, rank candidate
-  brand×context cells by expected information gain; show the ranking
+  item×context cells by expected information gain; show the ranking
   differs from naive uncertainty sampling.
 - **MRP demo:** invent a plausible poststratification table (or use real
   census demographics) and produce a population-level estimate with uncertainty.

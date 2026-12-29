@@ -68,6 +68,16 @@ describe('complete lesson interface',()=>{
     expect(saved().lesson).toBe(2);expect(saved().turn).toBe(0);
     expect(localStorage.getItem('small-world-notes')).toContain('cafe connected');
   });
+  it('settings distinguish an unreachable server from a running server without a model',async()=>{
+    render(<App/>);
+    fireEvent.click(screen.getByRole('button',{name:'Open settings'}));
+    await waitFor(()=>expect(screen.getByText(/To connect a model, configure/)).toBeTruthy());
+    fireEvent.click(screen.getByRole('button',{name:'Close dialog'}));
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({configured:false,model:null,calls:0,maxCalls:120,inputTokens:0,outputTokens:0})}));
+    fireEvent.click(screen.getByRole('button',{name:'Open settings'}));
+    await waitFor(()=>expect(screen.getByText(/local server is running, but no model is configured/)).toBeTruthy());
+    expect((screen.getByRole('button',{name:/Language model/}) as HTMLButtonElement).disabled).toBe(true);
+  });
   it('failed model decisions leave the committed world unchanged',async()=>{
     const fetchMock=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({configured:true,model:'test-model',calls:0,maxCalls:120,inputTokens:0,outputTokens:0})}).mockResolvedValueOnce({ok:false,json:async()=>({error:'Provider rejected the request.'})});
     vi.stubGlobal('fetch',fetchMock);render(<App/>);

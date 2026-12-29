@@ -1267,10 +1267,15 @@ export default function App() {
                       </span>
                     </button>
                   </div>
-                  {!policyStatus?.configured ? (
+                  {!policyStatus ? (
                     <p className="fine-print">
-                      To connect a model, configure the server’s .env file and run <code>npm run server</code>
-                      . Credentials stay on your computer. See the project README for setup.
+                      To connect a model, configure the server’s .env file and run <code>npm run server</code>.
+                      Credentials stay on your computer. See the project README for setup.
+                    </p>
+                  ) : !policyStatus.configured ? (
+                    <p className="fine-print">
+                      The local server is running, but no model is configured. Set a model and API key in its
+                      .env file, then restart <code>npm run server</code>. See the project README for setup.
                     </p>
                   ) : (
                     <p className="fine-print">

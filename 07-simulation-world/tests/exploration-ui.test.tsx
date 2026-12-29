@@ -1,7 +1,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import ExplorationApp, { EXPLORE_CHECKPOINT_KEY, EXPLORE_SAVE_KEY, MAX_IMPORT_BYTES } from '../src/exploration/ExplorationApp';
+import ExplorationApp, { EXPLORE_CHECKPOINT_KEY, EXPLORE_INTRO_KEY, EXPLORE_SAVE_KEY, MAX_IMPORT_BYTES } from '../src/exploration/ExplorationApp';
 import * as engine from '../src/exploration/engine';
 import * as experiments from '../src/exploration/experiments';
 import { createWorld } from '../src/engine';
@@ -45,6 +45,19 @@ describe('exploration interface', () => {
     click('Save world'); expect(saved().turn).toBe(25);
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getAllByRole('img', { name: /trend, last/ })).toHaveLength(4);
+  });
+
+  it('shows a first-run guide that stays dismissed across remounts', () => {
+    const { unmount } = render(<ExplorationApp />);
+    expect(screen.getByRole('heading', { name: /New here\? Start with one small experiment/ })).toBeTruthy();
+    expect(screen.getByText(/The 1 recorded event is retained/)).toBeTruthy();
+    click('Got it');
+    expect(screen.queryByRole('heading', { name: /New here\?/ })).toBeNull();
+    expect(localStorage.getItem(EXPLORE_INTRO_KEY)).toBe('dismissed');
+    unmount(); render(<ExplorationApp />);
+    expect(screen.queryByRole('heading', { name: /New here\?/ })).toBeNull();
+    click('Step 1 hour');
+    expect(screen.getByText(/All \d+ are retained for JSON export/)).toBeTruthy();
   });
 
   it('isolates lesson storage and persists both world and checkpoint across remounts', () => {

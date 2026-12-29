@@ -40,6 +40,12 @@ The interface was loaded in a real browser for the first time: Chrome Headless S
 
 Found and fixed: at 390px the Learn map's decorative caption overlapped the "Select a resident" hint and its compass sat behind the zoom controls; the Learn toast wrapped into a narrow column; several Learn text colours were below AA (lowest 3.6:1); the Learn sidebar used an h2 before the page h1. Explore was redesigned around the map and playback (one Controls drawer with collapsible sections, rarely used actions under Advanced and a More menu, collapsible event feed) with an 11px minimum text size. After the changes: no console errors or warnings, no horizontal overflow and no AA contrast failures in Explore or Learn apart from a decorative "/" separator. Production build, 61 Node tests and 27 UI tests pass.
 
+## Browser check — 27 December 2026
+
+Desktop Google Chrome (not headless shell) driven by Playwright against `vite` and the optional policy server (`src/server.ts`, no provider configured), at 1280×800 and 390×844. Flows exercised at both widths: step, checkpoint, lower food production, advance 24 hours, compare (food fell by 6.1 units against the baseline), Escape to close, play and pause, select a resident on the map, switch to Learn, step, open and close Settings, and switch back.
+
+Found and fixed: the page requested a missing `/favicon.ico` (404 in the console; an inline SVG icon is now declared); the event feed read "All 1 are retained" on a fresh world; Learn settings told users to start the server even when it was already running without a model (the two cases now show different guidance, and a stray space before a full stop was removed). Explore had no first-run explanation of what the world is or what to try; a dismissible "New here?" card now gives three concrete steps and points to Learn, and stays dismissed once closed. After the changes: no console errors or failed requests, no horizontal overflow at either width. Production build, 61 Node tests and 29 UI tests pass.
+
 ## Not checked
 
 - Only Chromium was used, headless. Safari, Firefox, real mobile devices, touch input, zoomed text and tablet widths (roughly 600–1100px) were not checked visually.
