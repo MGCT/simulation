@@ -65,6 +65,31 @@ After the changes: production build, 68 Node tests and 32 UI tests pass.
 
 Not established by this lesson: anything about whether learners understand bounded confidence better after using it; anything about project 01's floor(1/(2 eps)) rule, which needs many more agents than six; anything about people or language-model agents.
 
+## Interface polish — 29 December 2026
+
+Chrome Headless Shell (Playwright build 1259) against `vite`, without the optional policy server. Before and after each change, Learn was screenshotted at 1440×900 and 390×844, and the sidebar was also measured at 1280×800, 1366×768, 1280×720 and 1000×768 with lesson 7 restored from a reload. An automated pass over Explore and Learn at 1440×900, 1280×720 and 390×844 (Learn with its guide, notebook, settings and Compare open; Explore with every section and the More menu open) checked horizontal overflow, clipped text, tap targets under 24px, keyboard focus outlines over the first 60 tab stops and text contrast against WCAG AA. Every string literal and JSX text in `src` was listed with the TypeScript parser and searched for stray `?` and mojibake.
+
+Found and fixed:
+
+- **Mis-encoded text.** The storage warning read "Storage full ? export your world" and the Compare small print "0?0.5". They now use an em dash and an en dash, as elsewhere in the app. No other cases were found. The Explore intro still said the Learn tab has six lessons; it says seven.
+- **Notices covering text.** A notice floated over the bottom of the screen for 4.5 seconds, on top of the end of the lesson guide (on a phone, its last lines) and of the town journal. With a dialog open, the notice is now laid out below the dialog, which shrinks to make room: at 390×844 the guide ends at y = 776 and the notice starts at 788; at 1440×900, 819 and 831. Without a dialog the notice still floats at the bottom, and the page ends with 72px of room for it, so the journal and the last controls can be scrolled clear (at 1440×900 the journal now ends at 782 and the notice starts at 836). The notice keeps `role="status"`.
+- **Sidebar past the first screen.** With lesson 7 active at 1440×900, the lesson list ran to y = 946 and the closing card started at 1,335, below the fold; on a phone, the active lesson sat off-screen in the lesson strip. The sidebar is now a sticky panel the height of the first screen: the lesson list scrolls inside it, the card stays at its foot, and the current lesson is scrolled into view (without moving the page) when it changes or the page loads. Spacing is slightly tighter. All seven lessons fit without scrolling at 1440×900; at 1280×800, 1366×768 and 1280×720, 6, 5 and 5 lessons show at once, the card stays on screen and the current lesson is always in view. On screens 820px tall or less, the course and card taglines are dropped to make room. The active lesson now has `aria-current`.
+- **Smaller defects.** On the phone, the 1×/2×/4× speed buttons (18–20 × 22px, side by side), the journal filters (22px tall), "How this world works" (15px tall) and the World controls heading (17px tall) are now at least 28px (32px for the heading). The notice's dismiss button is 24px square (was 26 × 16). Lesson focus rings are drawn inside the button so the scrolling list cannot clip them. The narrower-width sizes for the sidebar title still targeted an `h2` replaced earlier, so the title wrapped to three lines at tablet widths; they now apply. "Deterministic · free · ready now" under the selected policy in Settings was 4.2:1 and is now 5.0:1.
+
+After the changes: no horizontal overflow in either mode at any of the three sizes; no AA contrast failures apart from the decorative "/" and disabled buttons; every HTML control showed a focus outline. Opening Learn's Settings without the policy server logs one failed `/api/status` request (the Vite proxy answers 500), as before; nothing else was logged. Five UI tests were added (`tests/interface-ui.test.tsx`): the corrected strings and the Explore lesson count; the lesson list scrolling to the current lesson, with layout values supplied because jsdom has none; and the notice sitting outside and after an open dialog. The engine, lessons and seeded outcomes were not changed; the lesson 1–6 digest test passes unchanged.
+
+After the changes: production build, 68 Node tests and 37 UI tests pass.
+
+Listed, not changed (larger, or a matter of taste):
+
+- Without a dialog, a notice can still cover whatever is at the bottom of the screen mid-scroll for its 4.5 seconds. Removing that entirely would mean an in-page notice line, as Explore has.
+- At 1440×900 the lesson list fits with no spare height; a few pixels more text height (another browser or font) would bring back a short scroll. On shorter screens nothing marks that the list scrolls beyond its thin scrollbar.
+- When the page is scrolled down, the sticky sidebar leaves a band of up to 125px below the card, because its height matches the first screen.
+- The storage-full warning is hidden below 1021px wide, along with the "saved locally" status, so phone and tablet users are not told that saving failed.
+- Map residents are about 18–24 × 26–39px on the phone, and Explore's range inputs use the browser's default thumb on a 5px track.
+- Compare shows an empty "Your interventions since the checkpoint" heading when nothing changed.
+- On the map, a resident standing at Hobbs Café can cover part of its label.
+
 ## Not checked
 
 - Only Chromium was used, headless. Safari, Firefox, real mobile devices, touch input, zoomed text and tablet widths (roughly 600–1100px) were not checked visually.

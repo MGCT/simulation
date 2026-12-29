@@ -156,6 +156,7 @@ tests/engine.test.ts             Simulation invariants and regressions
 tests/policy.test.ts             Mocked provider/server tests
 tests/ui.test.tsx                App interaction tests in a simulated DOM
 tests/opinion-lesson*.test.ts*   Lesson 7 engine and interface tests
+tests/interface-ui.test.tsx      Interface text, lesson list and notice layout
 scripts/opinion-camps.ts         Lesson 7 camp counts across seeds and bounds
 ```
 
