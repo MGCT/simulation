@@ -281,6 +281,10 @@ input[type='checkbox'] {
   border-radius: 7px;
   position: relative;
 }
+/* inset, so the scrolling list never clips the focus ring */
+.lesson-link:focus-visible {
+  outline-offset: -2px;
+}
 .lesson-link:hover {
   background: #1c2527;
 }
@@ -1501,8 +1505,12 @@ input[type='checkbox'] {
   flex: none;
 }
 .toast > button {
-  margin-left: 12px;
+  margin: -5px -6px -5px 6px;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   color: #acc995;
 }
 .modal-backdrop {
@@ -1735,7 +1743,7 @@ input[type='checkbox'] {
 }
 .policy-options button > span {
   font-size: 10px;
-  color: #849c7b;
+  color: #93aa8a;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -2251,6 +2259,8 @@ input[type='checkbox'] {
   .speed-selector button {
     font-size: 9px;
     padding: 5px;
+    min-width: 28px;
+    min-height: 28px;
   }
   .turn-count {
     font-size: 7px;
@@ -2290,6 +2300,7 @@ input[type='checkbox'] {
   .journal-filters button {
     font-size: 9px;
     padding: 5px;
+    min-height: 28px;
   }
   .journal-events {
     height: 190px;
@@ -2305,6 +2316,7 @@ input[type='checkbox'] {
   }
   .workspace-footer button {
     font-size: 8px;
+    min-height: 28px;
   }
   .inspector {
     display: flex;
@@ -2358,6 +2370,7 @@ input[type='checkbox'] {
   }
   .control-heading {
     font-size: 13px;
+    min-height: 32px;
   }
   .slider-control > span {
     font-size: 12px;
